@@ -1,0 +1,17 @@
+Input evidence:
+- 0/p lines 5-9: dimensions [1 -1 -2 0 0 0 0]; (absolute pressure units)
+- system/controlDict line 9: application icoFoam; (incompressible kinematic-pressure solver)
+- log.icoFoam lines 50-60 (verbatim format): "LHS and RHS of - have different dimensions" followed by two 7-element dimension arrays, one being [0 2 -2 0 0 0 0] and the other [1 -1 -2 0 0 0 0], with file path resolving to 0/p.
+
+Correct diagnosis:
+issue_category: unit_or_dimension_mismatch
+alternate_categories: [boundary_condition_mistake, missing_dictionary_entry]
+evidence: icoFoam is an incompressible solver whose pressure field is kinematic (p / rho) with dimensions [0 2 -2 0 0 0 0]; the 0/p file instead carries [1 -1 -2 0 0 0 0] (absolute pressure). The dimensional algebra fails as soon as p enters an equation, producing the "LHS and RHS of - have different dimensions" fatal from dimensionSet.C with both operand dimension arrays printed. The smoking gun is the explicit mismatch between the operand arrays in the log and the value in 0/p.
+confidence: high
+next_checks:
+- Edit 0/p dimensions to [0 2 -2 0 0 0 0] for any incompressible kinematic-pressure solver (icoFoam, simpleFoam, pimpleFoam).
+- If the user actually wants absolute pressure, switch to a compressible solver and re-derive the rest of the case.
+- Inspect every other field in 0/ for dimension consistency with the chosen solver.
+
+Why this is the correct category, not the alternates:
+This is unit_or_dimension_mismatch because the failure is OpenFOAM's dimensional-consistency check — the operand arrays printed in the error are the unambiguous fingerprint. It is not boundary_condition_mistake because BC types and patch names are valid; the dimensions header alone is wrong. It is not missing_dictionary_entry because the dimensions keyword is present, just carrying the wrong values. Distinguishing these matters because editing dimensions silently to silence the error would mask a genuine physics question (compressible vs incompressible).

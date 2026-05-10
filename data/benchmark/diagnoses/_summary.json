@@ -1,0 +1,28 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "runtime": "transformers 5.6.2 bf16 on CPU (AMD Ryzen 9 9950X, 32 threads)",
+  "max_new_tokens": 500,
+  "date": "2026-04-24",
+  "prompt_strategy": "full case (all parsed chunks) + schema-constrained JSON with Top-3 ranked categories (issue_category + 2 distinct alternate_categories)",
+  "tok_per_s_cpu": 2.5,
+  "latency_range_s": [40, 60],
+  "metrics": {
+    "json_schema_valid": "6/6 (100%)",
+    "category_top1":     "5/6 (83%)",
+    "category_top3":     "6/6 (100%)  -- meets plan target >= 70%",
+    "evidence_file_cited": "4/6 (67%)",
+    "confidence_calibration": "all 6 responses still returned 'high' including the 1 Top-1 miss -- model is not usefully calibrated"
+  },
+  "per_case": [
+    {"case_id": "case_01_bc_bad_inlet",      "true": "boundary_condition_mistake", "top1": "boundary_condition_mistake", "alts": ["missing_dictionary_entry", "numerical_scheme_issue"], "top1_ok": true,  "top3_ok": true,  "evidence_ok": true},
+    {"case_id": "case_01_missing_p_solver",  "true": "missing_dictionary_entry",   "top1": "missing_dictionary_entry",   "alts": ["boundary_condition_mistake", "numerical_scheme_issue"], "top1_ok": true,  "top3_ok": true,  "evidence_ok": true},
+    {"case_id": "case_02_bc_bad_patch",      "true": "boundary_condition_mistake", "top1": "boundary_condition_mistake", "alts": ["missing_dictionary_entry", "numerical_scheme_issue"], "top1_ok": true,  "top3_ok": true,  "evidence_ok": true},
+    {"case_id": "case_02_missing_fvSchemes", "true": "missing_dictionary_entry",   "top1": "missing_dictionary_entry",   "alts": ["numerical_scheme_issue", "boundary_condition_mistake"], "top1_ok": true, "top3_ok": true, "evidence_ok": false},
+    {"case_id": "case_03_bc_bad_inlet",      "true": "boundary_condition_mistake", "top1": "boundary_condition_mistake", "alts": ["missing_dictionary_entry", "numerical_scheme_issue"], "top1_ok": true,  "top3_ok": true,  "evidence_ok": true},
+    {"case_id": "case_03_invalid_scheme",    "true": "numerical_scheme_issue",     "top1": "missing_dictionary_entry",   "alts": ["boundary_condition_mistake", "numerical_scheme_issue"], "top1_ok": false, "top3_ok": true, "evidence_ok": false}
+  ],
+  "notable_finding": "Switching from single-pick to Top-3 prompt lifted Top-1 from 50% to 83%, not just Top-3. Hypothesis: forcing the model to commit to two DISTINCT alternates makes it deliberate on the primary pick instead of defaulting to the training-prior answer ('missing_dictionary_entry' + 'system/fvSolution'). This is a prompt-structure effect, not a capability gain.",
+  "failure_still_present": "case_03_invalid_scheme: an invalid scheme string inside system/fvSchemes still reads to the model as a dictionary-level issue (Top-1 = missing_dictionary_entry) rather than a scheme issue. numerical_scheme_issue lands at rank 3 (alt2).",
+  "confidence_warning": "Model returns 'high' on all 6 cases, including the Top-1 miss. Treat confidence as non-informative at this prompt level. Calibration work is deferred to Phase 2.",
+  "evidence_vs_category_gap": "Two cases have correct category but wrong evidence file: case_02_missing_fvSchemes (fvSchemes was deleted, model cannot cite a file that is not in the prompt -- cites fvSolution instead) and case_03_invalid_scheme (Top-1 miss means cited evidence supports the wrong category). The deletion case is a legitimate blind spot of the current approach -- diagnosis of missing files via retrieval cannot cite the missing file."
+}

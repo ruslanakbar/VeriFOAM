@@ -1,0 +1,42 @@
+# SYNTHETIC DIAGNOSTIC LOG -- not produced by a real solver run.
+# Authored 2026-05-08 to test VeriFoam on an invalid BC type at an inlet patch.
+# Error pattern verified against OpenFOAM-dev source:
+#   src/finiteVolume/fields/fvPatchFields/fvPatchField/fvPatchFieldNew.C
+
+Build  : OpenFOAM-10
+Exec   : simpleFoam
+Date   : May 08 2026
+Case   : /case/case_03_bc_bad_inlet
+
+Create mesh for time = 0
+
+Reading transportProperties
+Reading field p
+Reading field U
+
+
+--> FOAM FATAL IO ERROR:
+Unknown patchField type fixed for patch type patch
+
+Valid patchField types are :
+
+46
+(
+fixedValue
+zeroGradient
+inletOutlet
+freestream
+freestreamPressure
+freestreamVelocity
+slip
+noSlip
+... (truncated for synthetic log)
+)
+
+
+file: /case/case_03_bc_bad_inlet/0/U.boundaryField.inlet from line 22 to line 25.
+
+    From function static Foam::tmp<Foam::fvPatchField<Type>> Foam::fvPatchField<Type>::New(...)
+    in file fields/fvPatchFields/fvPatchField/fvPatchFieldNew.C at line 145.
+
+FOAM exiting

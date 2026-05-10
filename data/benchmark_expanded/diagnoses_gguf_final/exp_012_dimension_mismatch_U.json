@@ -1,0 +1,77 @@
+{
+  "case_id": "exp_012_dimension_mismatch_U",
+  "backend": "llama-cpp",
+  "prompt_tokens": 3101,
+  "completion_tokens": 404,
+  "elapsed_s": 46.9,
+  "tok_per_s": 8.61,
+  "raw_response": "{\n  \"issue_category\": \"unit_or_dimension_mismatch\",\n  \"alternate_categories\": [\n    \"boundary_condition_mistake\",\n    \"missing_dictionary_entry\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 6,\n      \"line_end\": 14\n    },\n    {\n      \"file_path\": \"0/p\",\n      \"line_start\": 6,\n      \"line_end\": 14\n    },\n    {\n      \"file_path\": \"constant/physicalProperties\",\n      \"line_start\": 6,\n      \"line_end\": 10\n    },\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 1,\n      \"line_end\": 3\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify the physical nature of the flow (incompressible vs. compressible) to determine the correct dimensions for U and p.\",\n    \"If the flow is incompressible (standard CFD assumption for icoFoam), U should have dimensions [0 1 -2 0 0 0 0] (velocity) and p should have dimensions [0 2 -2 0 0 0 0] (pressure). Check if the dimensions in 0/U match the expected velocity dimensions.\",\n    \"Check the dimensions in constant/physicalProperties (nu) against the expected dimensions for kinematic viscosity (L^2/T). If the solver is incompressible, the dimensions for nu should be [0 2 -1 0 0 0 0] (which they are, but consistency across all fields is key).\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "unit_or_dimension_mismatch",
+    "alternate_categories": [
+      "boundary_condition_mistake",
+      "missing_dictionary_entry"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "0/U",
+        "line_start": 6,
+        "line_end": 14
+      },
+      {
+        "file_path": "0/p",
+        "line_start": 6,
+        "line_end": 14
+      },
+      {
+        "file_path": "constant/physicalProperties",
+        "line_start": 6,
+        "line_end": 10
+      },
+      {
+        "file_path": "log.synthetic",
+        "line_start": 1,
+        "line_end": 3
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify the physical nature of the flow (incompressible vs. compressible) to determine the correct dimensions for U and p.",
+      "If the flow is incompressible (standard CFD assumption for icoFoam), U should have dimensions [0 1 -2 0 0 0 0] (velocity) and p should have dimensions [0 2 -2 0 0 0 0] (pressure). Check if the dimensions in 0/U match the expected velocity dimensions.",
+      "Check the dimensions in constant/physicalProperties (nu) against the expected dimensions for kinematic viscosity (L^2/T). If the solver is incompressible, the dimensions for nu should be [0 2 -1 0 0 0 0] (which they are, but consistency across all fields is key)."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "high",
+  "confidence_reasons": [
+    "model pick (unit_or_dimension_mismatch) agrees with card retriever",
+    "strong retrieval margin (0.055 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "unit_or_dimension_mismatch",
+    "top_score": 0.1296,
+    "margin": 0.0551
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "controlled_broken",
+  "true_category": "unit_or_dimension_mismatch",
+  "expected_evidence_source": "0/U + log.synthetic",
+  "expected_fault_file": "0/U",
+  "base_case": "case_01_good",
+  "mutation_type": "dimension-corrupt",
+  "raw_issue_category": "unit_or_dimension_mismatch",
+  "final_issue_category": "unit_or_dimension_mismatch",
+  "final_abstention_recommended": false,
+  "final_decision_reasons": [
+    "Trigger 'Different dimensions' fired for category unit_or_dimension_mismatch."
+  ]
+}

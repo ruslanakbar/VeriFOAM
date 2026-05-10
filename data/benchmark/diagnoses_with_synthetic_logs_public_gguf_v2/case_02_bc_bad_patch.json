@@ -1,0 +1,55 @@
+{
+  "case_id": "case_02_bc_bad_patch",
+  "backend": "llama-cpp",
+  "prompt_tokens": 3498,
+  "completion_tokens": 264,
+  "elapsed_s": 39.6,
+  "tok_per_s": 6.67,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"no_error_or_insufficient_evidence\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 14,\n      \"line_end\": 21\n    },\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 33,\n      \"line_end\": 38\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Review the log.synthetic output to confirm the exact error message: 'Unknown patchField type fixed for patch type wall'.\",\n    \"Check the definition of the 'wall-4' patch in the mesh dictionary (not provided) to see what patch type it is.\",\n    \"If 'wall-4' is a standard wall patch, ensure the BC type used in 0/U (type fixed) is valid for that patch type, as the log suggests 'fixed' is unknown.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "no_error_or_insufficient_evidence"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 14,
+        "line_end": 21
+      },
+      {
+        "file_path": "0/U",
+        "line_start": 33,
+        "line_end": 38
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Review the log.synthetic output to confirm the exact error message: 'Unknown patchField type fixed for patch type wall'.",
+      "Check the definition of the 'wall-4' patch in the mesh dictionary (not provided) to see what patch type it is.",
+      "If 'wall-4' is a standard wall patch, ensure the BC type used in 0/U (type fixed) is valid for that patch type, as the log suggests 'fixed' is unknown."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "high",
+  "confidence_reasons": [
+    "model pick (boundary_condition_mistake) agrees with card retriever",
+    "strong retrieval margin (0.055 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "boundary_condition_mistake",
+    "top_score": 0.1656,
+    "margin": 0.0546
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

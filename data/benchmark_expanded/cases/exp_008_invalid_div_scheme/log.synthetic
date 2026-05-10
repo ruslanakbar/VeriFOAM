@@ -1,0 +1,3 @@
+# SYNTHETIC DIAGNOSTIC LOG -- not produced by a real solver run.
+--> FOAM FATAL IO ERROR: Unknown div scheme badDivScheme
+file: system/fvSchemes

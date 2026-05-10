@@ -1,0 +1,58 @@
+{
+  "case_id": "public_val_003_scheme",
+  "backend": "llama-cpp",
+  "prompt_tokens": 787,
+  "completion_tokens": 158,
+  "elapsed_s": 16.13,
+  "tok_per_s": 9.79,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"boundary_condition_mistake\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.public_val\",\n      \"line_start\": 4,\n      \"line_end\": 4\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Check the fvSchemes dictionary for the specific turbulence model or transport equation being solved.\",\n    \"Verify that all required flux terms (Phi) are explicitly defined in the relevant discretization schemes.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "boundary_condition_mistake"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.public_val",
+        "line_start": 4,
+        "line_end": 4
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Check the fvSchemes dictionary for the specific turbulence model or transport equation being solved.",
+      "Verify that all required flux terms (Phi) are explicitly defined in the relevant discretization schemes."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "model pick (missing_dictionary_entry) agrees with card retriever",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "weak retrieval margin (0.016 < 0.03)"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "missing_dictionary_entry",
+    "top_score": 0.0654,
+    "margin": 0.0163
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "public_log_validation",
+  "true_category": "numerical_scheme_issue",
+  "expected_evidence_source": "public_log",
+  "expected_fault_file": "system/fvSchemes",
+  "base_case": "None",
+  "mutation_type": "None",
+  "raw_issue_category": "missing_dictionary_entry",
+  "final_issue_category": "missing_dictionary_entry",
+  "final_abstention_recommended": false,
+  "final_decision_reasons": []
+}

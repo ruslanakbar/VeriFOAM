@@ -1,0 +1,406 @@
+{
+  "date": "2026-05-08",
+  "rule_set": {
+    "abstain": "model or retriever returns no_error_or_insufficient_evidence",
+    "high": "top category agrees AND retrieval margin >= 0.05 AND log present AND citations resolve cleanly AND cited file matches log-named file AND no negative signals",
+    "low": ">= 2 negative signals",
+    "medium": "fallback when 1 negative signal fires"
+  },
+  "thresholds": {
+    "STRONG_MARGIN": 0.05,
+    "ADEQUATE_MARGIN": 0.03,
+    "note": "Provisional; will be revisited after benchmark expansion to >= 10-15 broken cases."
+  },
+  "signals_used": [
+    "1) model pick agrees with diagnostic-card retriever",
+    "2) retrieval margin strong / adequate / weak",
+    "3) presence of solver log in the prompt",
+    "4) citation validity: files exist in chunks AND line ranges overlap actual chunk lines",
+    "5) cited file matches files named in log error messages"
+  ],
+  "synthetic_log_run": [
+    {
+      "case_id": "case_01_bc_bad_inlet",
+      "true_category": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "top1_ok": true,
+      "evidence_files_cited": [
+        "0/U",
+        "0/U",
+        "0/p",
+        "log.synthetic"
+      ],
+      "expected_evidence_file": "0/U",
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "high",
+      "abstention_recommended": false,
+      "confidence_reasons": [
+        "model pick (boundary_condition_mistake) agrees with card retriever",
+        "strong retrieval margin (0.062 >= 0.05)",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message"
+      ],
+      "selector_signal": {
+        "top_category": "boundary_condition_mistake",
+        "top_score": 0.1387,
+        "margin": 0.0621
+      },
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_01_missing_p_solver",
+      "true_category": "missing_dictionary_entry",
+      "top1": "missing_dictionary_entry",
+      "top1_ok": true,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "system/fvSolution"
+      ],
+      "expected_evidence_file": "system/fvSolution",
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "high",
+      "abstention_recommended": false,
+      "confidence_reasons": [
+        "model pick (missing_dictionary_entry) agrees with card retriever",
+        "strong retrieval margin (0.103 >= 0.05)",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message"
+      ],
+      "selector_signal": {
+        "top_category": "missing_dictionary_entry",
+        "top_score": 0.1803,
+        "margin": 0.1031
+      },
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_02_bc_bad_patch",
+      "true_category": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "top1_ok": true,
+      "evidence_files_cited": [
+        "0/U",
+        "0/p",
+        "log.synthetic"
+      ],
+      "expected_evidence_file": "0/U",
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "high",
+      "abstention_recommended": false,
+      "confidence_reasons": [
+        "model pick (boundary_condition_mistake) agrees with card retriever",
+        "strong retrieval margin (0.058 >= 0.05)",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message"
+      ],
+      "selector_signal": {
+        "top_category": "boundary_condition_mistake",
+        "top_score": 0.17,
+        "margin": 0.0581
+      },
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_02_missing_fvSchemes",
+      "true_category": "missing_dictionary_entry",
+      "top1": "missing_dictionary_entry",
+      "top1_ok": true,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "system/fvSolution"
+      ],
+      "expected_evidence_file": "system/fvSchemes",
+      "evidence_ok": false,
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "abstention_recommended": false,
+      "confidence_reasons": [
+        "model pick (missing_dictionary_entry) agrees with card retriever",
+        "strong retrieval margin (0.098 >= 0.05)",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence does not match any file named in the log (log mentions: ['system/fvSchemes'])"
+      ],
+      "selector_signal": {
+        "top_category": "missing_dictionary_entry",
+        "top_score": 0.2044,
+        "margin": 0.0984
+      },
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_03_bc_bad_inlet",
+      "true_category": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "top1_ok": true,
+      "evidence_files_cited": [
+        "0/U",
+        "log.synthetic"
+      ],
+      "expected_evidence_file": "0/U",
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "high",
+      "abstention_recommended": false,
+      "confidence_reasons": [
+        "model pick (boundary_condition_mistake) agrees with card retriever",
+        "strong retrieval margin (0.077 >= 0.05)",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message"
+      ],
+      "selector_signal": {
+        "top_category": "boundary_condition_mistake",
+        "top_score": 0.1626,
+        "margin": 0.0774
+      },
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_03_invalid_scheme",
+      "true_category": "numerical_scheme_issue",
+      "top1": "numerical_scheme_issue",
+      "top1_ok": true,
+      "evidence_files_cited": [
+        "system/fvSchemes",
+        "log.synthetic"
+      ],
+      "expected_evidence_file": "system/fvSchemes",
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "high",
+      "abstention_recommended": false,
+      "confidence_reasons": [
+        "model pick (numerical_scheme_issue) agrees with card retriever",
+        "strong retrieval margin (0.065 >= 0.05)",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message"
+      ],
+      "selector_signal": {
+        "top_category": "numerical_scheme_issue",
+        "top_score": 0.1854,
+        "margin": 0.0655
+      },
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    }
+  ],
+  "file_only_run": [
+    {
+      "case_id": "case_01_bc_bad_inlet",
+      "true_category": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "top1_ok": true,
+      "evidence_files_cited": [
+        "0/U",
+        "0/p",
+        "system/blockMeshDict"
+      ],
+      "expected_evidence_file": "0/U",
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "abstention_recommended": false,
+      "confidence_reasons": [
+        "all citations resolve to real chunks in the prompt",
+        "model pick (boundary_condition_mistake) disagrees with card retriever (numerical_scheme_issue)",
+        "weak retrieval margin (0.021 < 0.03)",
+        "no solver log in the prompt; diagnosis from setup files alone"
+      ],
+      "selector_signal": {
+        "top_category": "numerical_scheme_issue",
+        "top_score": 0.0812,
+        "margin": 0.021
+      },
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_01_missing_p_solver",
+      "true_category": "missing_dictionary_entry",
+      "top1": "missing_dictionary_entry",
+      "top1_ok": true,
+      "evidence_files_cited": [
+        "system/fvSolution"
+      ],
+      "expected_evidence_file": "system/fvSolution",
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "abstention_recommended": false,
+      "confidence_reasons": [
+        "all citations resolve to real chunks in the prompt",
+        "model pick (missing_dictionary_entry) disagrees with card retriever (numerical_scheme_issue)",
+        "weak retrieval margin (0.019 < 0.03)",
+        "no solver log in the prompt; diagnosis from setup files alone"
+      ],
+      "selector_signal": {
+        "top_category": "numerical_scheme_issue",
+        "top_score": 0.0821,
+        "margin": 0.0189
+      },
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_02_bc_bad_patch",
+      "true_category": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "top1_ok": true,
+      "evidence_files_cited": [
+        "0/U",
+        "0/U",
+        "0/p",
+        "0/p"
+      ],
+      "expected_evidence_file": "0/U",
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "abstention_recommended": false,
+      "confidence_reasons": [
+        "all citations resolve to real chunks in the prompt",
+        "model pick (boundary_condition_mistake) disagrees with card retriever (time_step_or_courant_issue)",
+        "weak retrieval margin (0.020 < 0.03)",
+        "no solver log in the prompt; diagnosis from setup files alone"
+      ],
+      "selector_signal": {
+        "top_category": "time_step_or_courant_issue",
+        "top_score": 0.1,
+        "margin": 0.0203
+      },
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_02_missing_fvSchemes",
+      "true_category": "missing_dictionary_entry",
+      "top1": "missing_dictionary_entry",
+      "top1_ok": true,
+      "evidence_files_cited": [
+        "system/fvSolution"
+      ],
+      "expected_evidence_file": "system/fvSchemes",
+      "evidence_ok": false,
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "abstention_recommended": false,
+      "confidence_reasons": [
+        "all citations resolve to real chunks in the prompt",
+        "model pick (missing_dictionary_entry) disagrees with card retriever (time_step_or_courant_issue)",
+        "weak retrieval margin (0.019 < 0.03)",
+        "no solver log in the prompt; diagnosis from setup files alone"
+      ],
+      "selector_signal": {
+        "top_category": "time_step_or_courant_issue",
+        "top_score": 0.1081,
+        "margin": 0.0195
+      },
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_03_bc_bad_inlet",
+      "true_category": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "top1_ok": true,
+      "evidence_files_cited": [
+        "0/U",
+        "0/nuTilda"
+      ],
+      "expected_evidence_file": "0/U",
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "abstention_recommended": false,
+      "confidence_reasons": [
+        "all citations resolve to real chunks in the prompt",
+        "model pick (boundary_condition_mistake) disagrees with card retriever (numerical_scheme_issue)",
+        "weak retrieval margin (0.018 < 0.03)",
+        "no solver log in the prompt; diagnosis from setup files alone"
+      ],
+      "selector_signal": {
+        "top_category": "numerical_scheme_issue",
+        "top_score": 0.0836,
+        "margin": 0.0182
+      },
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_03_invalid_scheme",
+      "true_category": "numerical_scheme_issue",
+      "top1": "missing_dictionary_entry",
+      "top1_ok": false,
+      "evidence_files_cited": [
+        "system/fvSolution"
+      ],
+      "expected_evidence_file": "system/fvSchemes",
+      "evidence_ok": false,
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "abstention_recommended": false,
+      "confidence_reasons": [
+        "all citations resolve to real chunks in the prompt",
+        "model pick (missing_dictionary_entry) disagrees with card retriever (numerical_scheme_issue)",
+        "weak retrieval margin (0.017 < 0.03)",
+        "no solver log in the prompt; diagnosis from setup files alone"
+      ],
+      "selector_signal": {
+        "top_category": "numerical_scheme_issue",
+        "top_score": 0.0819,
+        "margin": 0.0165
+      },
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    }
+  ]
+}

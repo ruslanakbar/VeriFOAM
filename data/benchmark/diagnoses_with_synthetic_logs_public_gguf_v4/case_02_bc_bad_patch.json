@@ -1,0 +1,60 @@
+{
+  "case_id": "case_02_bc_bad_patch",
+  "backend": "llama-cpp",
+  "prompt_tokens": 3578,
+  "completion_tokens": 302,
+  "elapsed_s": 62.02,
+  "tok_per_s": 4.87,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"numerical_scheme_issue\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 14,\n      \"line_end\": 21\n    },\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 39,\n      \"line_end\": 44\n    },\n    {\n      \"file_path\": \"0/p\",\n      \"line_start\": 39,\n      \"line_end\": 44\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Review the synthetic log output to confirm the exact error message: 'Unknown patchField type fixed for patch type wall'.\",\n    \"Check the definition of the 'wall-4' patch in the mesh dictionary (not provided) to ensure its type is compatible with the BC type 'fixed' used in 0/U.\",\n    \"If the mesh patch type is correct, verify that 'fixed' is a valid patchField type for the 'wall' patch type in the specific OpenFOAM version being used.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "numerical_scheme_issue"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 14,
+        "line_end": 21
+      },
+      {
+        "file_path": "0/U",
+        "line_start": 39,
+        "line_end": 44
+      },
+      {
+        "file_path": "0/p",
+        "line_start": 39,
+        "line_end": 44
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Review the synthetic log output to confirm the exact error message: 'Unknown patchField type fixed for patch type wall'.",
+      "Check the definition of the 'wall-4' patch in the mesh dictionary (not provided) to ensure its type is compatible with the BC type 'fixed' used in 0/U.",
+      "If the mesh patch type is correct, verify that 'fixed' is a valid patchField type for the 'wall' patch type in the specific OpenFOAM version being used."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "high",
+  "confidence_reasons": [
+    "model pick (boundary_condition_mistake) agrees with card retriever",
+    "strong retrieval margin (0.055 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "boundary_condition_mistake",
+    "top_score": 0.1656,
+    "margin": 0.0546
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

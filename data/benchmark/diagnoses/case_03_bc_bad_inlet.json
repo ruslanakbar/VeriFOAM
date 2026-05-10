@@ -1,0 +1,52 @@
+{
+  "case_id": "case_03_bc_bad_inlet",
+  "prompt_tokens": 2561,
+  "completion_tokens": 236,
+  "elapsed_s": 80.1,
+  "tok_per_s": 2.95,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"numerical_scheme_issue\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 21,\n      \"line_end\": 25\n    },\n    {\n      \"file_path\": \"0/nuTilda\",\n      \"line_start\": 15,\n      \"line_end\": 19\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify if 'freestreamVelocity' is a valid boundary condition type for the solver being used (simpleFoam).\",\n    \"Ensure that the boundary condition types used for U and nuTilda are consistent with the physics being modeled (e.g., if Spalart-Allmaras is used, the inlet/outlet conditions for nuTilda might need specific treatment).\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "numerical_scheme_issue"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "0/U",
+        "line_start": 21,
+        "line_end": 25
+      },
+      {
+        "file_path": "0/nuTilda",
+        "line_start": 15,
+        "line_end": 19
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify if 'freestreamVelocity' is a valid boundary condition type for the solver being used (simpleFoam).",
+      "Ensure that the boundary condition types used for U and nuTilda are consistent with the physics being modeled (e.g., if Spalart-Allmaras is used, the inlet/outlet conditions for nuTilda might need specific treatment)."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "low",
+  "confidence_reasons": [
+    "all citations resolve to real chunks in the prompt",
+    "model pick (boundary_condition_mistake) disagrees with card retriever (numerical_scheme_issue)",
+    "weak retrieval margin (0.018 < 0.03)",
+    "no solver log in the prompt; diagnosis from setup files alone"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "numerical_scheme_issue",
+    "top_score": 0.0836,
+    "margin": 0.0182
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

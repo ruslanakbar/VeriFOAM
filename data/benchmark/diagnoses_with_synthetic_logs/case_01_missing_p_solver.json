@@ -1,0 +1,54 @@
+{
+  "case_id": "case_01_missing_p_solver",
+  "prompt_tokens": 3236,
+  "completion_tokens": 241,
+  "elapsed_s": 87.62,
+  "tok_per_s": 2.75,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"unit_or_dimension_mismatch\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 20,\n      \"line_end\": 28\n    },\n    {\n      \"file_path\": \"system/fvSolution\",\n      \"line_start\": 15,\n      \"line_end\": 20\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Add a solver block for 'p' in system/fvSolution.solvers, specifying a suitable solver (e.g., PCG or GAMG).\",\n    \"Verify that the solver chosen for 'p' is compatible with the pressure discretization scheme defined in system/fvSchemes.\",\n    \"Ensure that the solver block for 'p' includes appropriate tolerances and relaxation factors.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "unit_or_dimension_mismatch"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 20,
+        "line_end": 28
+      },
+      {
+        "file_path": "system/fvSolution",
+        "line_start": 15,
+        "line_end": 20
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Add a solver block for 'p' in system/fvSolution.solvers, specifying a suitable solver (e.g., PCG or GAMG).",
+      "Verify that the solver chosen for 'p' is compatible with the pressure discretization scheme defined in system/fvSchemes.",
+      "Ensure that the solver block for 'p' includes appropriate tolerances and relaxation factors."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "high",
+  "confidence_reasons": [
+    "model pick (missing_dictionary_entry) agrees with card retriever",
+    "strong retrieval margin (0.103 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "missing_dictionary_entry",
+    "top_score": 0.1803,
+    "margin": 0.1031
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

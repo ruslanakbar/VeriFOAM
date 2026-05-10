@@ -1,0 +1,55 @@
+{
+  "case_id": "case_01_missing_p_solver",
+  "backend": "llama-cpp",
+  "prompt_tokens": 3371,
+  "completion_tokens": 255,
+  "elapsed_s": 49.2,
+  "tok_per_s": 5.18,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"boundary_condition_mistake\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 20,\n      \"line_end\": 28\n    },\n    {\n      \"file_path\": \"system/fvSolution\",\n      \"line_start\": 1,\n      \"line_end\": 31\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that the 'system/fvSolution' dictionary contains a complete 'solvers' block defining entries for both 'U' and 'p'.\",\n    \"If the solver block is incomplete, add the necessary solver definitions for pressure (p) using a suitable solver like 'PCG' or 'GAMG' with an appropriate preconditioner.\",\n    \"Ensure that the solver used for 'p' is compatible with the chosen discretization schemes in 'system/fvSchemes'.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "boundary_condition_mistake"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 20,
+        "line_end": 28
+      },
+      {
+        "file_path": "system/fvSolution",
+        "line_start": 1,
+        "line_end": 31
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that the 'system/fvSolution' dictionary contains a complete 'solvers' block defining entries for both 'U' and 'p'.",
+      "If the solver block is incomplete, add the necessary solver definitions for pressure (p) using a suitable solver like 'PCG' or 'GAMG' with an appropriate preconditioner.",
+      "Ensure that the solver used for 'p' is compatible with the chosen discretization schemes in 'system/fvSchemes'."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "high",
+  "confidence_reasons": [
+    "model pick (missing_dictionary_entry) agrees with card retriever",
+    "strong retrieval margin (0.103 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "missing_dictionary_entry",
+    "top_score": 0.1809,
+    "margin": 0.103
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

@@ -1,0 +1,17 @@
+Input evidence:
+- system/fvSchemes lines 12-18: divSchemes { default none; div(phi,U) Gauss notARealScheme; }
+- system/controlDict line 9: application simpleFoam;
+- log.simpleFoam lines 88-95 (paraphrased): runtime selection rejects 'notARealScheme' for div(phi,U); valid divergence schemes printed (upwind, linearUpwind, limitedLinear, ...).
+
+Correct diagnosis:
+issue_category: numerical_scheme_issue
+alternate_categories: [missing_dictionary_entry, no_error_or_insufficient_evidence]
+evidence: fvSchemes contains a divSchemes entry for div(phi,U), so the keyword is present, but its value 'notARealScheme' is not in the registered scheme table. The log's "Valid ... schemes" printout is OpenFOAM's runtime-selection signature, distinct from a missing-keyword error. The smoking gun is the *content* of the divSchemes entry, not its absence.
+confidence: high
+next_checks:
+- Replace 'notARealScheme' with a registered scheme such as 'Gauss linearUpwind grad(U)' or 'Gauss upwind'.
+- If using linearUpwind, ensure gradSchemes has a corresponding 'grad(U)' entry.
+- Compare against $FOAM_TUTORIALS for the active solver to pick a sensible default.
+
+Why this is the correct category, not the alternates:
+This is numerical_scheme_issue, not missing_dictionary_entry, because divSchemes does contain an entry for div(phi,U) — the keyword is found, parsed, and rejected at the runtime-selection step. A missing_dictionary_entry case would show "Cannot find scheme for div(phi,U)" or "keyword div(phi,U) is undefined in dictionary system/fvSchemes", and the divSchemes block would be empty or lacking that key. The presence of the keyword and a list of valid alternatives in the log is the unambiguous fingerprint of an invalid scheme name. It is not no_error_or_insufficient_evidence because the log explicitly identifies the offending file, line, and rejected token before the time loop starts.

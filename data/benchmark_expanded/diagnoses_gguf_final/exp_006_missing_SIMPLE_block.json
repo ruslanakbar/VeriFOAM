@@ -1,0 +1,66 @@
+{
+  "case_id": "exp_006_missing_SIMPLE_block",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2764,
+  "completion_tokens": 204,
+  "elapsed_s": 26.64,
+  "tok_per_s": 7.66,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"boundary_condition_mistake\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 1,\n      \"line_end\": 2\n    },\n    {\n      \"file_path\": \"system/fvSolution\",\n      \"line_start\": 40,\n      \"line_end\": 40\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that the solver being used (simpleFoam) is compatible with the structure of system/fvSolution.\",\n    \"Ensure all required fields (like 'p' in fvSolution) are defined correctly for the chosen solver.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "boundary_condition_mistake"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 1,
+        "line_end": 2
+      },
+      {
+        "file_path": "system/fvSolution",
+        "line_start": 40,
+        "line_end": 40
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that the solver being used (simpleFoam) is compatible with the structure of system/fvSolution.",
+      "Ensure all required fields (like 'p' in fvSolution) are defined correctly for the chosen solver."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "low",
+  "confidence_reasons": [
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message",
+    "model pick (missing_dictionary_entry) disagrees with card retriever (numerical_scheme_issue)",
+    "weak retrieval margin (0.006 < 0.03)"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "numerical_scheme_issue",
+    "top_score": 0.0887,
+    "margin": 0.0056
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "controlled_broken",
+  "true_category": "missing_dictionary_entry",
+  "expected_evidence_source": "system/fvSolution + log.synthetic",
+  "expected_fault_file": "system/fvSolution",
+  "base_case": "case_03_good",
+  "mutation_type": "missing-dict-block",
+  "raw_issue_category": "missing_dictionary_entry",
+  "final_issue_category": "missing_dictionary_entry",
+  "final_abstention_recommended": false,
+  "final_decision_reasons": [
+    "Trigger 'keyword .* is undefined' fired for category missing_dictionary_entry."
+  ]
+}

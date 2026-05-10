@@ -1,0 +1,55 @@
+{
+  "case_id": "case_02_missing_fvSchemes",
+  "backend": "llama-cpp",
+  "prompt_tokens": 3418,
+  "completion_tokens": 256,
+  "elapsed_s": 37.04,
+  "tok_per_s": 6.91,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"time_step_or_courant_issue\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"system/fvSolution\",\n      \"line_start\": 12,\n      \"line_end\": 12\n    },\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 28,\n      \"line_end\": 33\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that the 'p' block in system/fvSolution is fully defined, including solver, preconditioner, and tolerances.\",\n    \"Check if the solver used for 'p' (PCG) is appropriate for the pressure equation in the chosen solver (e.g., pimpleFoam).\",\n    \"Ensure that the pressure field (0/p) has consistent boundary conditions with the velocity field (0/U) for the chosen solver.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "time_step_or_courant_issue"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "system/fvSolution",
+        "line_start": 12,
+        "line_end": 12
+      },
+      {
+        "file_path": "log.synthetic",
+        "line_start": 28,
+        "line_end": 33
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that the 'p' block in system/fvSolution is fully defined, including solver, preconditioner, and tolerances.",
+      "Check if the solver used for 'p' (PCG) is appropriate for the pressure equation in the chosen solver (e.g., pimpleFoam).",
+      "Ensure that the pressure field (0/p) has consistent boundary conditions with the velocity field (0/U) for the chosen solver."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "model pick (missing_dictionary_entry) agrees with card retriever",
+    "strong retrieval margin (0.100 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence does not match any file named in the log (log mentions: ['system/fvSchemes'])"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "missing_dictionary_entry",
+    "top_score": 0.2048,
+    "margin": 0.1
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

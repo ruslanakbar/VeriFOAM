@@ -1,0 +1,10 @@
+case_id,base_case,issue_category,true_cause,evidence_files,next_checks
+case_01_good,icoFoam/cavity,none,,,
+case_01_bc_bad_inlet,icoFoam/cavity,boundary_condition_mistake,Inlet/movingWall type 'fixedValue' was replaced with invalid type 'fixed' in 0/U.,0/U,"Inspect each patch in 0/U; confirm type matches an OpenFOAM-recognised BC (fixedValue, zeroGradient, noSlip, slip, ...)."
+case_01_missing_p_solver,icoFoam/cavity,missing_dictionary_entry,The p { ... } solver block was removed from system/fvSolution.,system/fvSolution,Verify that system/fvSolution defines a solver for every field the solver advances (U and p for icoFoam).
+case_02_good,icoFoam/elbow,none,,,
+case_02_bc_bad_patch,icoFoam/elbow,boundary_condition_mistake,The first patch type in 0/U (wall-4 noSlip) was replaced with invalid type 'fixed'.,0/U,Check each 0/U patch type; look for a typo against OpenFOAM's BC list.
+case_02_missing_fvSchemes,icoFoam/elbow,missing_dictionary_entry,system/fvSchemes was deleted entirely.,system/fvSchemes,"Check that system/ contains fvSchemes, fvSolution, and controlDict; regenerate missing file if needed."
+case_03_good,simpleFoam/airFoil2D,none,,,
+case_03_bc_bad_inlet,simpleFoam/airFoil2D,boundary_condition_mistake,Inlet BC type 'fixedValue' was replaced with invalid type 'fixed' in 0/U.,0/U,Inspect inlet patch in 0/U; confirm the type matches OpenFOAM's BC list and that the value entry still parses.
+case_03_invalid_scheme,simpleFoam/airFoil2D,numerical_scheme_issue,A 'Gauss linear' scheme entry in system/fvSchemes was replaced with 'Gauss notARealScheme'.,system/fvSchemes,Check each entry in divSchemes/laplacianSchemes against OpenFOAM's supported scheme names.

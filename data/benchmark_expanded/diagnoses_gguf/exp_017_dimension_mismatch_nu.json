@@ -1,0 +1,61 @@
+{
+  "case_id": "exp_017_dimension_mismatch_nu",
+  "backend": "llama-cpp",
+  "prompt_tokens": 3350,
+  "completion_tokens": 264,
+  "elapsed_s": 36.17,
+  "tok_per_s": 7.3,
+  "raw_response": "{\n  \"issue_category\": \"unit_or_dimension_mismatch\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"numerical_scheme_issue\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"constant/physicalProperties\",\n      \"line_start\": 6,\n      \"line_end\": 14\n    },\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 1,\n      \"line_end\": 3\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify the expected dimensions for rho and nu in constant/physicalProperties based on the chosen solver (simpleFoam).\",\n    \"Ensure that the dimensions used in 0/U ([0 1 -1 0 0 0 0]) are consistent with the dimensions of the fields they interact with (e.g., pressure, if it were present).\",\n    \"Check if the turbulence model (SpalartAllmaras) requires specific dimensional inputs or constraints that might be violated by the current setup.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "unit_or_dimension_mismatch",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "numerical_scheme_issue"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "constant/physicalProperties",
+        "line_start": 6,
+        "line_end": 14
+      },
+      {
+        "file_path": "log.synthetic",
+        "line_start": 1,
+        "line_end": 3
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify the expected dimensions for rho and nu in constant/physicalProperties based on the chosen solver (simpleFoam).",
+      "Ensure that the dimensions used in 0/U ([0 1 -1 0 0 0 0]) are consistent with the dimensions of the fields they interact with (e.g., pressure, if it were present).",
+      "Check if the turbulence model (SpalartAllmaras) requires specific dimensional inputs or constraints that might be violated by the current setup."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "high",
+  "confidence_reasons": [
+    "model pick (unit_or_dimension_mismatch) agrees with card retriever",
+    "adequate retrieval margin (0.043)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "unit_or_dimension_mismatch",
+    "top_score": 0.1211,
+    "margin": 0.0431
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "controlled_broken",
+  "true_category": "unit_or_dimension_mismatch",
+  "expected_evidence_source": "constant/physicalProperties + log.synthetic",
+  "expected_fault_file": "constant/physicalProperties",
+  "base_case": "case_03_good",
+  "mutation_type": "dimension-corrupt"
+}

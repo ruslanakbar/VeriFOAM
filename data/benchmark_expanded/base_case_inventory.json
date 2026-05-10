@@ -1,0 +1,32 @@
+[
+  {
+    "base_case_id": "case_01_good",
+    "source_path": "data/benchmark/case_01_good",
+    "solver_guess": "icoFoam",
+    "available_files": ["0/U", "0/p", "constant/physicalProperties", "system/blockMeshDict", "system/controlDict", "system/fvSchemes", "system/fvSolution"],
+    "usable_for_categories": ["boundary_condition_mistake", "missing_dictionary_entry", "numerical_scheme_issue", "time_step_or_courant_issue", "unit_or_dimension_mismatch"],
+    "selected": true,
+    "selection_reason": "Simple icoFoam cavity case, well-structured.",
+    "caveats": ""
+  },
+  {
+    "base_case_id": "case_02_good",
+    "source_path": "data/benchmark/case_02_good",
+    "solver_guess": "icoFoam",
+    "available_files": ["0/U", "0/p", "constant/physicalProperties", "system/controlDict", "system/foamDataToFluentDict", "system/fvSchemes", "system/fvSolution"],
+    "usable_for_categories": ["boundary_condition_mistake", "missing_dictionary_entry", "numerical_scheme_issue", "time_step_or_courant_issue"],
+    "selected": true,
+    "selection_reason": "Another icoFoam case with different boundary names.",
+    "caveats": ""
+  },
+  {
+    "base_case_id": "case_03_good",
+    "source_path": "data/benchmark/case_03_good",
+    "solver_guess": "simpleFoam",
+    "available_files": ["0/U", "0/nuTilda", "0/nut", "constant/momentumTransport", "constant/physicalProperties", "system/controlDict", "system/fvSchemes", "system/fvSolution"],
+    "usable_for_categories": ["boundary_condition_mistake", "missing_dictionary_entry", "numerical_scheme_issue", "time_step_or_courant_issue", "unit_or_dimension_mismatch"],
+    "selected": true,
+    "selection_reason": "simpleFoam case, useful for steady-state and SIMPLE block mutations.",
+    "caveats": ""
+  }
+]

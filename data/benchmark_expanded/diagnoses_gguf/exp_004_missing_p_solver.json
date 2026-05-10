@@ -1,0 +1,60 @@
+{
+  "case_id": "exp_004_missing_p_solver",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2515,
+  "completion_tokens": 208,
+  "elapsed_s": 26.55,
+  "tok_per_s": 7.83,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"boundary_condition_mistake\",\n    \"unit_or_dimension_mismatch\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 1,\n      \"line_end\": 2\n    },\n    {\n      \"file_path\": \"system/fvSolution\",\n      \"line_start\": 12,\n      \"line_end\": 12\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that the solver being used (icoFoam) supports the PISO algorithm configuration.\",\n    \"Check the definition of the 'p_missing' entry in system/fvSolution to ensure it correctly references the pressure field 'p'.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "boundary_condition_mistake",
+      "unit_or_dimension_mismatch"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 1,
+        "line_end": 2
+      },
+      {
+        "file_path": "system/fvSolution",
+        "line_start": 12,
+        "line_end": 12
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that the solver being used (icoFoam) supports the PISO algorithm configuration.",
+      "Check the definition of the 'p_missing' entry in system/fvSolution to ensure it correctly references the pressure field 'p'."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "model pick (missing_dictionary_entry) agrees with card retriever",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message",
+    "weak retrieval margin (0.024 < 0.03)"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "missing_dictionary_entry",
+    "top_score": 0.0989,
+    "margin": 0.0242
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "controlled_broken",
+  "true_category": "missing_dictionary_entry",
+  "expected_evidence_source": "system/fvSolution + log.synthetic",
+  "expected_fault_file": "system/fvSolution",
+  "base_case": "case_01_good",
+  "mutation_type": "missing-solver-block"
+}

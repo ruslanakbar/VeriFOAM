@@ -1,0 +1,143 @@
+{
+  "benchmark_variant": "synthetic_log",
+  "caveat": "Synthetic diagnostic logs were authored to test response to realistic OpenFOAM error signatures. They are NOT real solver output.",
+  "model": "google/gemma-4-E4B-it",
+  "runtime": "transformers bf16 on CPU",
+  "date": "2026-05-08",
+  "prompt_strategy": "full case + log.synthetic + single-best few-shot from cards retrieval (margin-guarded)",
+  "metrics": {
+    "json_schema_valid": "6/6 (100%)",
+    "category_top1": "6/6 (100%)",
+    "category_top3": "6/6 (100%)",
+    "evidence_file_cited": "5/6 (83%)",
+    "latency_range_s": [
+      87.3,
+      143.0
+    ],
+    "latency_mean_s": 103.2,
+    "tok_per_s_mean": 2.74
+  },
+  "few_shot_selector_accuracy": "6/6 (after adding ns_008 for runtime-selection scheme errors)",
+  "baseline_comparison_file_only_2026_04_24": {
+    "category_top1": "5/6 (83%)",
+    "category_top3": "6/6 (100%)",
+    "evidence_file_cited": "4/6 (67%)",
+    "latency_range_s": [
+      40,
+      60
+    ]
+  },
+  "per_case": [
+    {
+      "case_id": "case_01_bc_bad_inlet",
+      "true": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "alts": [
+        "missing_dictionary_entry",
+        "no_error_or_insufficient_evidence"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "evidence_ok": true,
+      "confidence": "high",
+      "evidence_files_cited": [
+        "0/U",
+        "0/U",
+        "0/p",
+        "log.synthetic"
+      ],
+      "elapsed_s": 142.96
+    },
+    {
+      "case_id": "case_01_missing_p_solver",
+      "true": "missing_dictionary_entry",
+      "top1": "missing_dictionary_entry",
+      "alts": [
+        "numerical_scheme_issue",
+        "unit_or_dimension_mismatch"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "evidence_ok": true,
+      "confidence": "high",
+      "evidence_files_cited": [
+        "log.synthetic",
+        "system/fvSolution"
+      ],
+      "elapsed_s": 87.62
+    },
+    {
+      "case_id": "case_02_bc_bad_patch",
+      "true": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "alts": [
+        "missing_dictionary_entry",
+        "no_error_or_insufficient_evidence"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "evidence_ok": true,
+      "confidence": "high",
+      "evidence_files_cited": [
+        "0/U",
+        "0/p",
+        "log.synthetic"
+      ],
+      "elapsed_s": 114.14
+    },
+    {
+      "case_id": "case_02_missing_fvSchemes",
+      "true": "missing_dictionary_entry",
+      "top1": "missing_dictionary_entry",
+      "alts": [
+        "numerical_scheme_issue",
+        "unit_or_dimension_mismatch"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "evidence_ok": false,
+      "confidence": "high",
+      "evidence_files_cited": [
+        "log.synthetic",
+        "system/fvSolution"
+      ],
+      "elapsed_s": 87.3
+    },
+    {
+      "case_id": "case_03_bc_bad_inlet",
+      "true": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "alts": [
+        "missing_dictionary_entry",
+        "no_error_or_insufficient_evidence"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "evidence_ok": true,
+      "confidence": "high",
+      "evidence_files_cited": [
+        "0/U",
+        "log.synthetic"
+      ],
+      "elapsed_s": 91.3
+    },
+    {
+      "case_id": "case_03_invalid_scheme",
+      "true": "numerical_scheme_issue",
+      "top1": "numerical_scheme_issue",
+      "alts": [
+        "missing_dictionary_entry",
+        "no_error_or_insufficient_evidence"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "evidence_ok": true,
+      "confidence": "high",
+      "evidence_files_cited": [
+        "system/fvSchemes",
+        "log.synthetic"
+      ],
+      "elapsed_s": 96.02
+    }
+  ]
+}

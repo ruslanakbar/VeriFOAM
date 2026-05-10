@@ -1,0 +1,39 @@
+[
+  {
+    "base_case": "case_01_good",
+    "expected_files": [
+      "0/U",
+      "0/p",
+      "constant/physicalProperties",
+      "system/blockMeshDict",
+      "system/controlDict",
+      "system/fvSchemes",
+      "system/fvSolution"
+    ]
+  },
+  {
+    "base_case": "case_02_good",
+    "expected_files": [
+      "0/U",
+      "0/p",
+      "constant/physicalProperties",
+      "system/controlDict",
+      "system/foamDataToFluentDict",
+      "system/fvSchemes",
+      "system/fvSolution"
+    ]
+  },
+  {
+    "base_case": "case_03_good",
+    "expected_files": [
+      "0/U",
+      "0/nuTilda",
+      "0/nut",
+      "constant/momentumTransport",
+      "constant/physicalProperties",
+      "system/controlDict",
+      "system/fvSchemes",
+      "system/fvSolution"
+    ]
+  }
+]

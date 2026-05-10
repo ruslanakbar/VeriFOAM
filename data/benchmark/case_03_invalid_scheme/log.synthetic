@@ -1,0 +1,43 @@
+# SYNTHETIC DIAGNOSTIC LOG -- not produced by a real solver run.
+# Authored 2026-05-08 to test VeriFoam on an invalid scheme name in fvSchemes.
+# Error pattern: OpenFOAM runtime-selection table for surfaceInterpolationScheme.
+# This is the canonical "Unknown <BaseClass> type <X>" form emitted whenever a
+# user-named scheme is not registered in the runtime-selection table.
+
+Build  : OpenFOAM-10
+Exec   : simpleFoam
+Date   : May 08 2026
+Case   : /case/case_03_invalid_scheme
+
+Create mesh for time = 0
+
+Reading transportProperties
+Reading field p
+Reading field U
+Reading/calculating face flux field phi
+
+
+--> FOAM FATAL IO ERROR:
+Unknown surfaceInterpolationScheme type notARealScheme
+
+Valid surfaceInterpolationScheme types are :
+
+(
+linear
+upwind
+linearUpwind
+limitedLinear
+limitedLinearV
+LUST
+QUICK
+vanLeer
+... (truncated for synthetic log)
+)
+
+
+file: /case/case_03_invalid_scheme/system/fvSchemes.divSchemes.div(phi,U) from line 30 to line 30.
+
+    From function Foam::tmp<Foam::surfaceInterpolationScheme<Type>> Foam::surfaceInterpolationScheme<Type>::New(...)
+    in file finiteVolume/interpolation/surfaceInterpolation/surfaceInterpolationScheme/surfaceInterpolationScheme.C
+
+FOAM exiting

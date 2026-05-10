@@ -1,0 +1,11 @@
+{
+  "case_id": "public_val_004_time",
+  "case_type": "public_log_validation",
+  "true_category": "time_step_or_courant_issue",
+  "source_url": "https://github.com/blueCFD/Core/issues/150",
+  "evidence_excerpt": "sigFpe ... operator/ [0x10994f5+0x75] compressibleCourantNo [0x401dba+0xaa] (fluid\\compressibleCourantNo.C:41)",
+  "portability_note": "openfoam_derived_package",
+  "confirmed_status": "confirmed",
+  "is_reproducible": false,
+  "use_for": "public-log-only validation, not full benchmark ground truth"
+}

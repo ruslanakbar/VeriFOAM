@@ -1,0 +1,61 @@
+{
+  "case_id": "exp_011_huge_deltaT_simple",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2776,
+  "completion_tokens": 244,
+  "elapsed_s": 35.55,
+  "tok_per_s": 6.86,
+  "raw_response": "{\n  \"issue_category\": \"time_step_or_courant_issue\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"boundary_condition_mistake\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 1,\n      \"line_end\": 4\n    },\n    {\n      \"file_path\": \"system/controlDict\",\n      \"line_start\": 16,\n      \"line_end\": 24\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify the mesh quality (orthogonality, aspect ratio) to ensure the high Courant number (1500.2) is physically possible.\",\n    \"Reduce the time step (deltaT) significantly, especially if the flow is highly transient or involves steep gradients.\",\n    \"Check the physical properties (rho, nu) against the expected flow regime to ensure the chosen turbulence model is appropriate.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "time_step_or_courant_issue",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "boundary_condition_mistake"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 1,
+        "line_end": 4
+      },
+      {
+        "file_path": "system/controlDict",
+        "line_start": 16,
+        "line_end": 24
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify the mesh quality (orthogonality, aspect ratio) to ensure the high Courant number (1500.2) is physically possible.",
+      "Reduce the time step (deltaT) significantly, especially if the flow is highly transient or involves steep gradients.",
+      "Check the physical properties (rho, nu) against the expected flow regime to ensure the chosen turbulence model is appropriate."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "model pick (time_step_or_courant_issue) agrees with card retriever",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message",
+    "weak retrieval margin (0.005 < 0.03)"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "time_step_or_courant_issue",
+    "top_score": 0.0843,
+    "margin": 0.0049
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "controlled_broken",
+  "true_category": "time_step_or_courant_issue",
+  "expected_evidence_source": "system/controlDict + log.synthetic",
+  "expected_fault_file": "system/controlDict",
+  "base_case": "case_03_good",
+  "mutation_type": "huge-deltaT"
+}

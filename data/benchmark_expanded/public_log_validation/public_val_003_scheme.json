@@ -1,0 +1,11 @@
+{
+  "case_id": "public_val_003_scheme",
+  "case_type": "public_log_validation",
+  "true_category": "numerical_scheme_issue",
+  "source_url": "http://www.thevisualroom.com/26_openfoam_tutorials/openfoam_tutorials.html",
+  "evidence_excerpt": "FOAM FATAL ERROR : flux requested but Phi not specified in the fluxRequired sub-dictionary of fvSchemes.",
+  "portability_note": "stock_openfoam",
+  "confirmed_status": "confirmed",
+  "is_reproducible": false,
+  "use_for": "public-log-only validation, not full benchmark ground truth"
+}

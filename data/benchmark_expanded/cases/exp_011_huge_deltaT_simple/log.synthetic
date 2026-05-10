@@ -1,0 +1,4 @@
+# SYNTHETIC DIAGNOSTIC LOG -- not produced by a real solver run.
+Courant Number mean: 0.1 max: 1500.2
+Floating point exception
+file: system/controlDict

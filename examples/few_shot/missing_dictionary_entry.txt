@@ -1,0 +1,17 @@
+Input evidence:
+- system/fvSolution lines 6-30: solvers { U { solver PBiCGStab; preconditioner DILU; tolerance 1e-7; } } — no entry for p.
+- 0/p lines 5-25: well-formed pressure field with dimensions [0 2 -2 0 0 0 0] and patch-by-patch BCs.
+- log.icoFoam lines 60-65 (verbatim format): "keyword p is undefined in dictionary system/fvSolution.solvers or is not a dictionary".
+
+Correct diagnosis:
+issue_category: missing_dictionary_entry
+alternate_categories: [numerical_scheme_issue, boundary_condition_mistake]
+evidence: icoFoam advances pressure (p) and velocity (U), yet the solvers sub-dict in fvSolution only carries a U entry. The log line names p as the missing key with the path system/fvSolution.solvers, which is the canonical OpenFOAM dictionary-undefined fatal. The fix is to add a 'p { ... }' block; nothing about the schemes or BCs caused this.
+confidence: high
+next_checks:
+- Add a 'p' block in fvSolution.solvers with a pressure-suitable solver (PCG or GAMG with DIC preconditioner).
+- Cross-check controlDict 'application' against the field set the solver advances, to ensure all of them have entries.
+- Run icoFoam after the edit to confirm the missing-keyword error clears.
+
+Why this is the correct category, not the alternates:
+This is missing_dictionary_entry because the failure occurs at the level of dictionary lookup — the keyword is literally absent from the file. The error appears before any matrix is assembled, so numerical_scheme_issue is excluded (schemes have not even been consulted). The 0/p file is well-formed with valid dimensions and BCs, so boundary_condition_mistake is excluded as well. The "is undefined in dictionary ... or is not a dictionary" wording is the canonical fingerprint of a missing sub-dict, not an invalid value.

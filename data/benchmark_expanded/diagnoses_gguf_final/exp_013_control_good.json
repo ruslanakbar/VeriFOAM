@@ -1,0 +1,71 @@
+{
+  "case_id": "exp_013_control_good",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2461,
+  "completion_tokens": 306,
+  "elapsed_s": 34.9,
+  "tok_per_s": 8.77,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"missing_dictionary_entry\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 15,\n      \"line_end\": 19\n    },\n    {\n      \"file_path\": \"0/p\",\n      \"line_start\": 15,\n      \"line_end\": 20\n    },\n    {\n      \"file_path\": \"system/blockMeshDict\",\n      \"line_start\": 31,\n      \"line_end\": 35\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that the 'movingWall' boundary condition in 0/U is appropriate for the physical setup (e.g., if it should be a velocity inlet or a prescribed velocity).\",\n    \"Check the consistency between the boundary condition types in 0/U and 0/p (e.g., zeroGradient for pressure on a moving wall might be incorrect depending on the flow physics).\",\n    \"Ensure that the faces listed in blockMeshDict for 'movingWall' correspond exactly to the intended physical boundary.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "missing_dictionary_entry"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "0/U",
+        "line_start": 15,
+        "line_end": 19
+      },
+      {
+        "file_path": "0/p",
+        "line_start": 15,
+        "line_end": 20
+      },
+      {
+        "file_path": "system/blockMeshDict",
+        "line_start": 31,
+        "line_end": 35
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that the 'movingWall' boundary condition in 0/U is appropriate for the physical setup (e.g., if it should be a velocity inlet or a prescribed velocity).",
+      "Check the consistency between the boundary condition types in 0/U and 0/p (e.g., zeroGradient for pressure on a moving wall might be incorrect depending on the flow physics).",
+      "Ensure that the faces listed in blockMeshDict for 'movingWall' correspond exactly to the intended physical boundary."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "low",
+  "confidence_reasons": [
+    "all citations resolve to real chunks in the prompt",
+    "model pick (boundary_condition_mistake) disagrees with card retriever (numerical_scheme_issue)",
+    "weak retrieval margin (0.022 < 0.03)",
+    "no solver log in the prompt; diagnosis from setup files alone"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "numerical_scheme_issue",
+    "top_score": 0.0817,
+    "margin": 0.0217
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "no_error_control",
+  "true_category": "no_error_or_insufficient_evidence",
+  "expected_evidence_source": "None",
+  "expected_fault_file": "None",
+  "base_case": "case_01_good",
+  "mutation_type": "none",
+  "raw_issue_category": "boundary_condition_mistake",
+  "final_issue_category": "no_error_or_insufficient_evidence",
+  "final_abstention_recommended": true,
+  "final_decision_reasons": [
+    "No category-specific fatal/error evidence found; derived confidence is low."
+  ]
+}

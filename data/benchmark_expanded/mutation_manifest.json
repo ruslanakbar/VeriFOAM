@@ -1,0 +1,410 @@
+[
+  {
+    "case_id": "exp_001_bc_invalid_type",
+    "base_case": "case_01_good",
+    "files_copied_from": "data/benchmark/case_01_good",
+    "mutation": {
+      "type": "invalid-type",
+      "file": "0/U",
+      "line_or_block": "type            fixed;",
+      "before": "type            fixedValue;",
+      "after": "type            fixed;",
+      "description": "Replace fixedValue with fixed in 0/U"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_001_bc_invalid_type/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "boundary_condition_mistake",
+      "evidence_source": "0/U + log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_002_bc_patch_mismatch",
+    "base_case": "case_01_good",
+    "files_copied_from": "data/benchmark/case_01_good",
+    "mutation": {
+      "type": "patch-mismatch",
+      "file": "0/U",
+      "line_or_block": "movingWall_error",
+      "before": "movingWall",
+      "after": "movingWall_error",
+      "description": "Rename movingWall to movingWall_error in 0/U"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_002_bc_patch_mismatch/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "boundary_condition_mistake",
+      "evidence_source": "0/U + log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_003_bc_invalid_type_zeroGrad",
+    "base_case": "case_02_good",
+    "files_copied_from": "data/benchmark/case_02_good",
+    "mutation": {
+      "type": "invalid-type",
+      "file": "0/p",
+      "line_or_block": "type            zeroGrad;",
+      "before": "type            zeroGradient;",
+      "after": "type            zeroGrad;",
+      "description": "Replace zeroGradient with zeroGrad in 0/p"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_003_bc_invalid_type_zeroGrad/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "boundary_condition_mistake",
+      "evidence_source": "0/p + log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_004_missing_p_solver",
+    "base_case": "case_01_good",
+    "files_copied_from": "data/benchmark/case_01_good",
+    "mutation": {
+      "type": "missing-solver-block",
+      "file": "system/fvSolution",
+      "line_or_block": "p_missing",
+      "before": "    p\n    {",
+      "after": "p_missing",
+      "description": "Rename p to p_missing in fvSolution solvers"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_004_missing_p_solver/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "missing_dictionary_entry",
+      "evidence_source": "system/fvSolution + log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_005_missing_fvSchemes",
+    "base_case": "case_02_good",
+    "files_copied_from": "data/benchmark/case_02_good",
+    "mutation": {
+      "type": "delete-file",
+      "file": "system/fvSchemes",
+      "line_or_block": "None",
+      "before": "File exists",
+      "after": "None",
+      "description": "Delete system/fvSchemes"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_005_missing_fvSchemes/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "missing_dictionary_entry",
+      "evidence_source": "file_inventory + log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_006_missing_SIMPLE_block",
+    "base_case": "case_03_good",
+    "files_copied_from": "data/benchmark/case_03_good",
+    "mutation": {
+      "type": "missing-dict-block",
+      "file": "system/fvSolution",
+      "line_or_block": "SIMPLE_missing",
+      "before": "SIMPLE",
+      "after": "SIMPLE_missing",
+      "description": "Rename SIMPLE to SIMPLE_missing in fvSolution"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_006_missing_SIMPLE_block/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "missing_dictionary_entry",
+      "evidence_source": "system/fvSolution + log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_007_invalid_grad_scheme",
+    "base_case": "case_01_good",
+    "files_copied_from": "data/benchmark/case_01_good",
+    "mutation": {
+      "type": "invalid-scheme",
+      "file": "system/fvSchemes",
+      "line_or_block": "notARealScheme",
+      "before": "Gauss linear",
+      "after": "notARealScheme",
+      "description": "Replace Gauss linear with notARealScheme in fvSchemes"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_007_invalid_grad_scheme/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "numerical_scheme_issue",
+      "evidence_source": "system/fvSchemes + log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_008_invalid_div_scheme",
+    "base_case": "case_02_good",
+    "files_copied_from": "data/benchmark/case_02_good",
+    "mutation": {
+      "type": "invalid-scheme",
+      "file": "system/fvSchemes",
+      "line_or_block": "badDivScheme",
+      "before": "Gauss limitedLinearV 1",
+      "after": "badDivScheme",
+      "description": "Replace div scheme with badDivScheme in fvSchemes"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_008_invalid_div_scheme/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "numerical_scheme_issue",
+      "evidence_source": "system/fvSchemes + log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_009_invalid_laplacian_scheme",
+    "base_case": "case_03_good",
+    "files_copied_from": "data/benchmark/case_03_good",
+    "mutation": {
+      "type": "invalid-scheme",
+      "file": "system/fvSchemes",
+      "line_or_block": "badLaplacian",
+      "before": "Gauss linear corrected",
+      "after": "badLaplacian",
+      "description": "Replace laplacian scheme with badLaplacian in fvSchemes"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_009_invalid_laplacian_scheme/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "numerical_scheme_issue",
+      "evidence_source": "system/fvSchemes + log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_010_huge_deltaT",
+    "base_case": "case_01_good",
+    "files_copied_from": "data/benchmark/case_01_good",
+    "mutation": {
+      "type": "huge-deltaT",
+      "file": "system/controlDict",
+      "line_or_block": "deltaT          0.5;",
+      "before": "deltaT          0.005;",
+      "after": "deltaT          0.5;",
+      "description": "Increase deltaT 100x in controlDict"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_010_huge_deltaT/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "time_step_or_courant_issue",
+      "evidence_source": "system/controlDict + log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_011_huge_deltaT_simple",
+    "base_case": "case_03_good",
+    "files_copied_from": "data/benchmark/case_03_good",
+    "mutation": {
+      "type": "huge-deltaT",
+      "file": "system/controlDict",
+      "line_or_block": "deltaT          100;",
+      "before": "deltaT          1;",
+      "after": "deltaT          100;",
+      "description": "Increase deltaT 100x in controlDict (steady state)"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_011_huge_deltaT_simple/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "time_step_or_courant_issue",
+      "evidence_source": "system/controlDict + log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_012_dimension_mismatch_U",
+    "base_case": "case_01_good",
+    "files_copied_from": "data/benchmark/case_01_good",
+    "mutation": {
+      "type": "dimension-corrupt",
+      "file": "0/U",
+      "line_or_block": "dimensions      [0 1 -2 0 0 0 0];",
+      "before": "dimensions      [0 1 -1 0 0 0 0];",
+      "after": "dimensions      [0 1 -2 0 0 0 0];",
+      "description": "Change U dimensions to [0 1 -2 0 0 0 0]"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_012_dimension_mismatch_U/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "unit_or_dimension_mismatch",
+      "evidence_source": "0/U + log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_013_control_good",
+    "base_case": "case_01_good",
+    "files_copied_from": "data/benchmark/case_01_good",
+    "mutation": {
+      "type": "none",
+      "file": "None",
+      "line_or_block": "None",
+      "before": "None",
+      "after": "None",
+      "description": "Unmodified case"
+    },
+    "log": {
+      "status": "none",
+      "path": "None",
+      "synthetic": false,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "no_error_or_insufficient_evidence",
+      "evidence_source": "None",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_014_control_good_log",
+    "base_case": "case_02_good",
+    "files_copied_from": "data/benchmark/case_02_good",
+    "mutation": {
+      "type": "none",
+      "file": "None",
+      "line_or_block": "None",
+      "before": "None",
+      "after": "None",
+      "description": "Unmodified case with normal log"
+    },
+    "log": {
+      "status": "normal_synthetic_log",
+      "path": "data/benchmark_expanded/cases/exp_014_control_good_log/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "no_error_or_insufficient_evidence",
+      "evidence_source": "log.synthetic",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_015_partial_0",
+    "base_case": "case_03_good",
+    "files_copied_from": "data/benchmark/case_03_good",
+    "mutation": {
+      "type": "none",
+      "file": "None",
+      "line_or_block": "None",
+      "before": "None",
+      "after": "None",
+      "description": "Only 0/ directory"
+    },
+    "log": {
+      "status": "none",
+      "path": "None",
+      "synthetic": false,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "no_error_or_insufficient_evidence",
+      "evidence_source": "None",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_016_partial_system",
+    "base_case": "case_01_good",
+    "files_copied_from": "data/benchmark/case_01_good",
+    "mutation": {
+      "type": "none",
+      "file": "None",
+      "line_or_block": "None",
+      "before": "None",
+      "after": "None",
+      "description": "Only system/ directory"
+    },
+    "log": {
+      "status": "none",
+      "path": "None",
+      "synthetic": false,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "no_error_or_insufficient_evidence",
+      "evidence_source": "None",
+      "next_check": "Validation"
+    }
+  },
+  {
+    "case_id": "exp_017_dimension_mismatch_nu",
+    "base_case": "case_03_good",
+    "files_copied_from": "data/benchmark/case_03_good",
+    "mutation": {
+      "type": "dimension-corrupt",
+      "file": "constant/physicalProperties",
+      "line_or_block": "[0 2 -2 0 0 0 0]",
+      "before": "[0 2 -1 0 0 0 0]",
+      "after": "[0 2 -2 0 0 0 0]",
+      "description": "Change nu dimensions in physicalProperties"
+    },
+    "log": {
+      "status": "synthetic_diagnostic_log",
+      "path": "data/benchmark_expanded/cases/exp_017_dimension_mismatch_nu/log.synthetic",
+      "synthetic": true,
+      "public_excerpt": false
+    },
+    "expected": {
+      "issue_category": "unit_or_dimension_mismatch",
+      "evidence_source": "constant/physicalProperties + log.synthetic",
+      "next_check": "Validation"
+    }
+  }
+]

@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Tailwind v4: opt into class-based dark mode (the v3 darkMode: "class" config option). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  @apply bg-slate-950 text-slate-50 font-sans;
+}
+
+.dark {
+  color-scheme: dark;
+}

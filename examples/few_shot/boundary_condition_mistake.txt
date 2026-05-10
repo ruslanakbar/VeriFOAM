@@ -1,0 +1,18 @@
+Input evidence:
+- 0/U lines 22-30: inlet { type fixedValue; value uniform (1 0 0); }
+- 0/U lines 32-36: frontAndBack { type fixedValue; value uniform (0 0 0); }
+- constant/polyMesh/boundary lines 40-52: frontAndBack listed as type 'empty' (2D constraint).
+- log.simpleFoam lines 70-78 (paraphrased): "inconsistent patch and patchField types" naming patch frontAndBack with patchField type 'fixedValue'.
+
+Correct diagnosis:
+issue_category: boundary_condition_mistake
+alternate_categories: [missing_dictionary_entry, no_error_or_insufficient_evidence]
+evidence: The mesh declares frontAndBack as a constraint patch of type 'empty' (the standard 2D extrusion convention), so its field BC must also be 'empty'. The 0/U file instead applies 'fixedValue' to that patch, and OpenFOAM rejects the mismatch at patch-field construction with the "inconsistent patch and patchField types" fatal. The smoking gun is the mismatch between the polyMesh boundary entry and the field-file type for the same patch name.
+confidence: high
+next_checks:
+- Edit 0/U so frontAndBack uses 'type empty;'. Apply the same to every other 0/<field> file.
+- Verify all constraint patches (empty, wedge, symmetry, cyclic) match between mesh and field files.
+- Re-run blockMesh / checkMesh to confirm the 2D extrusion is intact before retrying the solver.
+
+Why this is the correct category, not the alternates:
+This is boundary_condition_mistake because the error is rooted in BC type assignment on a specific patch — not a missing dictionary key. A missing_dictionary_entry case would name a missing keyword, but here both files carry entries for frontAndBack; they simply disagree on the type. It is not no_error_or_insufficient_evidence because the log explicitly identifies the offending patch and the conflicting types in a single fatal line, before the solver enters its first iteration.

@@ -1,0 +1,211 @@
+{
+  "benchmark_variant": "synthetic_log_gguf",
+  "caveat": "Same synthetic logs as the bf16 transformers run; this run measures GGUF Q4_K_M latency parity vs accuracy.",
+  "model": "google/gemma-4-E4B-it (Q4_K_M GGUF via llama-cpp-python)",
+  "runtime": "llama.cpp on CPU",
+  "date": "2026-05-08",
+  "prompt_strategy": "full case + log.synthetic + single-best few-shot from cards retrieval (margin-guarded)",
+  "metrics": {
+    "json_schema_valid": "6/6 (100%)",
+    "category_top1": "6/6 (100%)",
+    "category_top3": "6/6 (100%)",
+    "evidence_file_cited": "5/6 (83%)",
+    "latency_range_s": [
+      33.56,
+      58.43
+    ],
+    "latency_mean_s": 41.28,
+    "tok_per_s_mean": 7.16
+  },
+  "comparison_bf16_transformers": {
+    "category_top1": "6/6 (100%)",
+    "category_top3": "6/6 (100%)",
+    "evidence_file_cited": "5/6 (83%)",
+    "latency_range_s": [
+      87.3,
+      143.0
+    ],
+    "latency_mean_s": 103.2,
+    "tok_per_s_mean": 2.74
+  },
+  "per_case": [
+    {
+      "case_id": "case_01_bc_bad_inlet",
+      "true": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "alts": [
+        "missing_dictionary_entry",
+        "numerical_scheme_issue"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "high",
+      "abstention_recommended": false,
+      "evidence_files_cited": [
+        "0/U",
+        "0/U",
+        "0/p",
+        "0/p",
+        "log.synthetic"
+      ],
+      "elapsed_s": 58.43,
+      "tok_per_s": 7.51,
+      "prompt_tokens": 3435,
+      "completion_tokens": 439,
+      "schema_valid": true,
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_01_missing_p_solver",
+      "true": "missing_dictionary_entry",
+      "top1": "missing_dictionary_entry",
+      "alts": [
+        "numerical_scheme_issue",
+        "boundary_condition_mistake"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "high",
+      "abstention_recommended": false,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "system/fvSolution"
+      ],
+      "elapsed_s": 36.2,
+      "tok_per_s": 6.8,
+      "prompt_tokens": 3236,
+      "completion_tokens": 246,
+      "schema_valid": true,
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_02_bc_bad_patch",
+      "true": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "alts": [
+        "missing_dictionary_entry",
+        "numerical_scheme_issue"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "high",
+      "abstention_recommended": false,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "0/U",
+        "0/p"
+      ],
+      "elapsed_s": 38.62,
+      "tok_per_s": 8.29,
+      "prompt_tokens": 3196,
+      "completion_tokens": 320,
+      "schema_valid": true,
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_02_missing_fvSchemes",
+      "true": "missing_dictionary_entry",
+      "top1": "missing_dictionary_entry",
+      "alts": [
+        "numerical_scheme_issue",
+        "unit_or_dimension_mismatch"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "evidence_ok": false,
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "abstention_recommended": false,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "system/fvSolution"
+      ],
+      "elapsed_s": 33.56,
+      "tok_per_s": 7.54,
+      "prompt_tokens": 2929,
+      "completion_tokens": 253,
+      "schema_valid": true,
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_03_bc_bad_inlet",
+      "true": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "alts": [
+        "missing_dictionary_entry",
+        "numerical_scheme_issue"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "high",
+      "abstention_recommended": false,
+      "evidence_files_cited": [
+        "0/U",
+        "log.synthetic"
+      ],
+      "elapsed_s": 37.17,
+      "tok_per_s": 6.57,
+      "prompt_tokens": 3611,
+      "completion_tokens": 244,
+      "schema_valid": true,
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    },
+    {
+      "case_id": "case_03_invalid_scheme",
+      "true": "numerical_scheme_issue",
+      "top1": "numerical_scheme_issue",
+      "alts": [
+        "missing_dictionary_entry",
+        "boundary_condition_mistake"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "evidence_ok": true,
+      "model_confidence": "high",
+      "derived_confidence": "high",
+      "abstention_recommended": false,
+      "evidence_files_cited": [
+        "system/fvSchemes",
+        "log.synthetic"
+      ],
+      "elapsed_s": 43.71,
+      "tok_per_s": 6.25,
+      "prompt_tokens": 3654,
+      "completion_tokens": 273,
+      "schema_valid": true,
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      }
+    }
+  ]
+}

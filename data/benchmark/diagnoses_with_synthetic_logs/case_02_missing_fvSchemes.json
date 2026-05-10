@@ -1,0 +1,54 @@
+{
+  "case_id": "case_02_missing_fvSchemes",
+  "prompt_tokens": 2929,
+  "completion_tokens": 247,
+  "elapsed_s": 87.3,
+  "tok_per_s": 2.83,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"unit_or_dimension_mismatch\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 28,\n      \"line_end\": 33\n    },\n    {\n      \"file_path\": \"system/fvSolution\",\n      \"line_start\": 12,\n      \"line_end\": 12\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that the file system/fvSchemes exists and is correctly populated with required schemes (e.g., divSchemes).\",\n    \"Check the log file for the specific error message indicating 'keyword divSchemes is undefined in dictionary system/fvSchemes'.\",\n    \"If fvSchemes is present, check its structure to ensure 'divSchemes' is defined as a sub-dictionary.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "unit_or_dimension_mismatch"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 28,
+        "line_end": 33
+      },
+      {
+        "file_path": "system/fvSolution",
+        "line_start": 12,
+        "line_end": 12
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that the file system/fvSchemes exists and is correctly populated with required schemes (e.g., divSchemes).",
+      "Check the log file for the specific error message indicating 'keyword divSchemes is undefined in dictionary system/fvSchemes'.",
+      "If fvSchemes is present, check its structure to ensure 'divSchemes' is defined as a sub-dictionary."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "model pick (missing_dictionary_entry) agrees with card retriever",
+    "strong retrieval margin (0.098 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence does not match any file named in the log (log mentions: ['system/fvSchemes'])"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "missing_dictionary_entry",
+    "top_score": 0.2044,
+    "margin": 0.0984
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

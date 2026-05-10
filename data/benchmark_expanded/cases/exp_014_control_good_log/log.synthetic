@@ -1,0 +1,5 @@
+# SYNTHETIC NORMAL LOG -- not produced by a real solver run.
+Time = 0.1
+Iterative solver: DICPCG:  Solving for p, Initial residual = 1, Final residual = 0.01, No Iterations 5
+Time = 0.2
+Iterative solver: DICPCG:  Solving for p, Initial residual = 0.01, Final residual = 0.0001, No Iterations 5

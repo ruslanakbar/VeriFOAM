@@ -1,0 +1,69 @@
+{
+  "case_01_bc_bad_inlet": [
+    {
+      "score": 0.1139,
+      "case_id": "web_gitlab_boundary_condition_mistake_3",
+      "category": "boundary_condition_mistake"
+    }
+  ],
+  "case_01_missing_p_solver": [
+    {
+      "score": 0.1027,
+      "case_id": "web_github_numerical_scheme_issue_2",
+      "category": "numerical_scheme_issue"
+    },
+    {
+      "score": 0.1007,
+      "case_id": "web_exeter_numerical_scheme_issue_1",
+      "category": "numerical_scheme_issue"
+    }
+  ],
+  "case_02_bc_bad_patch": [
+    {
+      "score": 0.1194,
+      "case_id": "web_gitlab_boundary_condition_mistake_3",
+      "category": "boundary_condition_mistake"
+    }
+  ],
+  "case_02_missing_fvSchemes": [
+    {
+      "score": 0.1566,
+      "case_id": "web_github_numerical_scheme_issue_2",
+      "category": "numerical_scheme_issue"
+    },
+    {
+      "score": 0.1214,
+      "case_id": "web_stackoverflow_missing_dictionary_entry_2",
+      "category": "missing_dictionary_entry"
+    },
+    {
+      "score": 0.1119,
+      "case_id": "web_gitlab_missing_dictionary_entry_3",
+      "category": "missing_dictionary_entry"
+    }
+  ],
+  "case_03_bc_bad_inlet": [
+    {
+      "score": 0.1068,
+      "case_id": "web_gitlab_boundary_condition_mistake_3",
+      "category": "boundary_condition_mistake"
+    }
+  ],
+  "case_03_invalid_scheme": [
+    {
+      "score": 0.135,
+      "case_id": "web_gitlab_numerical_scheme_issue_1",
+      "category": "numerical_scheme_issue"
+    },
+    {
+      "score": 0.1205,
+      "case_id": "web_github_numerical_scheme_issue_1",
+      "category": "numerical_scheme_issue"
+    },
+    {
+      "score": 0.1038,
+      "case_id": "web_exeter_numerical_scheme_issue_1",
+      "category": "numerical_scheme_issue"
+    }
+  ]
+}

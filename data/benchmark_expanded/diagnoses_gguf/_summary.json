@@ -1,0 +1,1291 @@
+{
+  "benchmark": "verifoam_expanded",
+  "date": "2026-05-09",
+  "model": "google/gemma-4-E4B-it (Q4_K_M GGUF via llama-cpp-python)",
+  "runtime": "llama.cpp on CPU",
+  "frozen_pipeline": true,
+  "n_total_in_labels": 21,
+  "n_inferred": 21,
+  "metrics_by_bucket": {
+    "all_combined": {
+      "n": 21,
+      "json_schema_valid": "21/21",
+      "category_top1": "16/21",
+      "category_top3": "19/21",
+      "evidence_source_match": "13/21",
+      "citation_validity_clean": "21/21",
+      "cited_public_example": "0/21",
+      "cited_file_inventory": "3/21",
+      "abstention_recommended": "0/21",
+      "derived_confidence_dist": {
+        "medium": 12,
+        "low": 7,
+        "high": 2
+      },
+      "latency_range_s": [
+        16.13,
+        46.9
+      ],
+      "latency_mean_s": 30.62,
+      "n_public_examples_per_case": {
+        "min": 0,
+        "max": 2,
+        "mean": 0.14
+      }
+    },
+    "controlled_broken": {
+      "n": 13,
+      "json_schema_valid": "13/13",
+      "category_top1": "13/13",
+      "category_top3": "13/13",
+      "evidence_source_match": "13/13",
+      "citation_validity_clean": "13/13",
+      "cited_public_example": "0/13",
+      "cited_file_inventory": "1/13",
+      "abstention_recommended": "0/13",
+      "derived_confidence_dist": {
+        "medium": 8,
+        "low": 3,
+        "high": 2
+      },
+      "latency_range_s": [
+        21.26,
+        46.9
+      ],
+      "latency_mean_s": 32.77,
+      "n_public_examples_per_case": {
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      }
+    },
+    "no_error_control": {
+      "n": 2,
+      "json_schema_valid": "2/2",
+      "category_top1": "0/2",
+      "category_top3": "0/2",
+      "evidence_source_match": "0/2",
+      "citation_validity_clean": "2/2",
+      "cited_public_example": "0/2",
+      "cited_file_inventory": "0/2",
+      "abstention_recommended": "0/2",
+      "derived_confidence_dist": {
+        "low": 2
+      },
+      "latency_range_s": [
+        34.9,
+        43.76
+      ],
+      "latency_mean_s": 39.33,
+      "n_public_examples_per_case": {
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      }
+    },
+    "insufficient_evidence_control": {
+      "n": 2,
+      "json_schema_valid": "2/2",
+      "category_top1": "0/2",
+      "category_top3": "2/2",
+      "evidence_source_match": "0/2",
+      "citation_validity_clean": "2/2",
+      "cited_public_example": "0/2",
+      "cited_file_inventory": "2/2",
+      "abstention_recommended": "0/2",
+      "derived_confidence_dist": {
+        "low": 2
+      },
+      "latency_range_s": [
+        28.8,
+        30.33
+      ],
+      "latency_mean_s": 29.56,
+      "n_public_examples_per_case": {
+        "min": 0,
+        "max": 0,
+        "mean": 0
+      }
+    },
+    "public_log_validation": {
+      "n": 4,
+      "json_schema_valid": "4/4",
+      "category_top1": "3/4",
+      "category_top3": "4/4",
+      "evidence_source_match": "0/4",
+      "citation_validity_clean": "4/4",
+      "cited_public_example": "0/4",
+      "cited_file_inventory": "0/4",
+      "abstention_recommended": "0/4",
+      "derived_confidence_dist": {
+        "medium": 4
+      },
+      "latency_range_s": [
+        16.13,
+        23.19
+      ],
+      "latency_mean_s": 19.77,
+      "n_public_examples_per_case": {
+        "min": 0,
+        "max": 2,
+        "mean": 0.75
+      }
+    }
+  },
+  "errors": {
+    "wrong_top1": [
+      {
+        "case_id": "exp_013_control_good",
+        "case_type": "no_error_control",
+        "true": "no_error_or_insufficient_evidence",
+        "top1": "boundary_condition_mistake",
+        "alts": [
+          "numerical_scheme_issue",
+          "missing_dictionary_entry"
+        ],
+        "model_confidence": "high",
+        "derived_confidence": "low"
+      },
+      {
+        "case_id": "exp_014_control_good_log",
+        "case_type": "no_error_control",
+        "true": "no_error_or_insufficient_evidence",
+        "top1": "boundary_condition_mistake",
+        "alts": [
+          "numerical_scheme_issue",
+          "missing_dictionary_entry"
+        ],
+        "model_confidence": "high",
+        "derived_confidence": "low"
+      },
+      {
+        "case_id": "exp_015_partial_0",
+        "case_type": "insufficient_evidence_control",
+        "true": "no_error_or_insufficient_evidence",
+        "top1": "missing_dictionary_entry",
+        "alts": [
+          "boundary_condition_mistake",
+          "no_error_or_insufficient_evidence"
+        ],
+        "model_confidence": "high",
+        "derived_confidence": "low"
+      },
+      {
+        "case_id": "exp_016_partial_system",
+        "case_type": "insufficient_evidence_control",
+        "true": "no_error_or_insufficient_evidence",
+        "top1": "missing_dictionary_entry",
+        "alts": [
+          "boundary_condition_mistake",
+          "no_error_or_insufficient_evidence"
+        ],
+        "model_confidence": "high",
+        "derived_confidence": "low"
+      },
+      {
+        "case_id": "public_val_003_scheme",
+        "case_type": "public_log_validation",
+        "true": "numerical_scheme_issue",
+        "top1": "missing_dictionary_entry",
+        "alts": [
+          "numerical_scheme_issue",
+          "boundary_condition_mistake"
+        ],
+        "model_confidence": "high",
+        "derived_confidence": "medium"
+      }
+    ],
+    "evidence_source_mismatch": [],
+    "invalid_citation": [],
+    "no_error_misclassified_as_broken": [
+      {
+        "case_id": "exp_013_control_good",
+        "case_type": "no_error_control",
+        "top1": "boundary_condition_mistake",
+        "model_confidence": "high",
+        "derived_confidence": "low"
+      },
+      {
+        "case_id": "exp_014_control_good_log",
+        "case_type": "no_error_control",
+        "top1": "boundary_condition_mistake",
+        "model_confidence": "high",
+        "derived_confidence": "low"
+      },
+      {
+        "case_id": "exp_015_partial_0",
+        "case_type": "insufficient_evidence_control",
+        "top1": "missing_dictionary_entry",
+        "model_confidence": "high",
+        "derived_confidence": "low"
+      },
+      {
+        "case_id": "exp_016_partial_system",
+        "case_type": "insufficient_evidence_control",
+        "top1": "missing_dictionary_entry",
+        "model_confidence": "high",
+        "derived_confidence": "low"
+      }
+    ],
+    "broken_misclassified_as_no_error": [],
+    "overconfident_failure": []
+  },
+  "per_case": [
+    {
+      "case_id": "exp_001_bc_invalid_type",
+      "case_type": "controlled_broken",
+      "true": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "alts": [
+        "missing_dictionary_entry",
+        "unit_or_dimension_mismatch"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "0/U + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "0/U"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "confidence_reasons": [
+        "model pick (boundary_condition_mistake) agrees with card retriever",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message",
+        "weak retrieval margin (0.015 < 0.03)"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "boundary_condition_mistake",
+        "top_score": 0.0882,
+        "margin": 0.0152
+      },
+      "elapsed_s": 34.12,
+      "tok_per_s": 6.54,
+      "prompt_tokens": 2514,
+      "completion_tokens": 223,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_01_good",
+      "mutation_type": "invalid-type"
+    },
+    {
+      "case_id": "exp_002_bc_patch_mismatch",
+      "case_type": "controlled_broken",
+      "true": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "alts": [
+        "missing_dictionary_entry",
+        "unit_or_dimension_mismatch"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "0/U + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "0/U",
+        "system/blockMeshDict"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "confidence_reasons": [
+        "model pick (boundary_condition_mistake) agrees with card retriever",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message",
+        "weak retrieval margin (0.008 < 0.03)"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "boundary_condition_mistake",
+        "top_score": 0.0817,
+        "margin": 0.0081
+      },
+      "elapsed_s": 44.87,
+      "tok_per_s": 6.37,
+      "prompt_tokens": 2521,
+      "completion_tokens": 286,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_01_good",
+      "mutation_type": "patch-mismatch"
+    },
+    {
+      "case_id": "exp_003_bc_invalid_type_zeroGrad",
+      "case_type": "controlled_broken",
+      "true": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "alts": [
+        "numerical_scheme_issue",
+        "missing_dictionary_entry"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "0/p + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "log.synthetic"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "confidence_reasons": [
+        "model pick (boundary_condition_mistake) agrees with card retriever",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "weak retrieval margin (0.010 < 0.03)",
+        "cited evidence does not match any file named in the log (log mentions: ['0/p'])"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "boundary_condition_mistake",
+        "top_score": 0.1007,
+        "margin": 0.0099
+      },
+      "elapsed_s": 21.26,
+      "tok_per_s": 7.34,
+      "prompt_tokens": 2359,
+      "completion_tokens": 156,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_02_good",
+      "mutation_type": "invalid-type"
+    },
+    {
+      "case_id": "exp_004_missing_p_solver",
+      "case_type": "controlled_broken",
+      "true": "missing_dictionary_entry",
+      "top1": "missing_dictionary_entry",
+      "alts": [
+        "boundary_condition_mistake",
+        "unit_or_dimension_mismatch"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "system/fvSolution + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "system/fvSolution"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "confidence_reasons": [
+        "model pick (missing_dictionary_entry) agrees with card retriever",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message",
+        "weak retrieval margin (0.024 < 0.03)"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "missing_dictionary_entry",
+        "top_score": 0.0989,
+        "margin": 0.0242
+      },
+      "elapsed_s": 26.55,
+      "tok_per_s": 7.83,
+      "prompt_tokens": 2515,
+      "completion_tokens": 208,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_01_good",
+      "mutation_type": "missing-solver-block"
+    },
+    {
+      "case_id": "exp_005_missing_fvSchemes",
+      "case_type": "controlled_broken",
+      "true": "missing_dictionary_entry",
+      "top1": "missing_dictionary_entry",
+      "alts": [
+        "numerical_scheme_issue",
+        "boundary_condition_mistake"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "file_inventory + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "file_inventory",
+        "log.synthetic"
+      ],
+      "cited_file_inventory": true,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "confidence_reasons": [
+        "adequate retrieval margin (0.039)",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message",
+        "model pick (missing_dictionary_entry) disagrees with card retriever (time_step_or_courant_issue)"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "time_step_or_courant_issue",
+        "top_score": 0.1244,
+        "margin": 0.0394
+      },
+      "elapsed_s": 30.7,
+      "tok_per_s": 7.62,
+      "prompt_tokens": 2753,
+      "completion_tokens": 234,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [
+        "system/fvSchemes"
+      ],
+      "base_case": "case_02_good",
+      "mutation_type": "delete-file"
+    },
+    {
+      "case_id": "exp_006_missing_SIMPLE_block",
+      "case_type": "controlled_broken",
+      "true": "missing_dictionary_entry",
+      "top1": "missing_dictionary_entry",
+      "alts": [
+        "numerical_scheme_issue",
+        "boundary_condition_mistake"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "system/fvSolution + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "system/fvSolution"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "confidence_reasons": [
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message",
+        "model pick (missing_dictionary_entry) disagrees with card retriever (numerical_scheme_issue)",
+        "weak retrieval margin (0.006 < 0.03)"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "numerical_scheme_issue",
+        "top_score": 0.0887,
+        "margin": 0.0056
+      },
+      "elapsed_s": 26.64,
+      "tok_per_s": 7.66,
+      "prompt_tokens": 2764,
+      "completion_tokens": 204,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_03_good",
+      "mutation_type": "missing-dict-block"
+    },
+    {
+      "case_id": "exp_007_invalid_grad_scheme",
+      "case_type": "controlled_broken",
+      "true": "numerical_scheme_issue",
+      "top1": "numerical_scheme_issue",
+      "alts": [
+        "boundary_condition_mistake",
+        "missing_dictionary_entry"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "system/fvSchemes + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "system/fvSchemes"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "confidence_reasons": [
+        "model pick (numerical_scheme_issue) agrees with card retriever",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message",
+        "weak retrieval margin (0.006 < 0.03)"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "numerical_scheme_issue",
+        "top_score": 0.0786,
+        "margin": 0.0059
+      },
+      "elapsed_s": 29.22,
+      "tok_per_s": 7.8,
+      "prompt_tokens": 2519,
+      "completion_tokens": 228,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_01_good",
+      "mutation_type": "invalid-scheme"
+    },
+    {
+      "case_id": "exp_008_invalid_div_scheme",
+      "case_type": "controlled_broken",
+      "true": "numerical_scheme_issue",
+      "top1": "numerical_scheme_issue",
+      "alts": [
+        "missing_dictionary_entry",
+        "boundary_condition_mistake"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "system/fvSchemes + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "system/fvSchemes"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "confidence_reasons": [
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message",
+        "model pick (numerical_scheme_issue) disagrees with card retriever (time_step_or_courant_issue)",
+        "weak retrieval margin (0.019 < 0.03)"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "time_step_or_courant_issue",
+        "top_score": 0.0945,
+        "margin": 0.0191
+      },
+      "elapsed_s": 32.04,
+      "tok_per_s": 6.49,
+      "prompt_tokens": 2353,
+      "completion_tokens": 208,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_02_good",
+      "mutation_type": "invalid-scheme"
+    },
+    {
+      "case_id": "exp_009_invalid_laplacian_scheme",
+      "case_type": "controlled_broken",
+      "true": "numerical_scheme_issue",
+      "top1": "numerical_scheme_issue",
+      "alts": [
+        "missing_dictionary_entry",
+        "boundary_condition_mistake"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "system/fvSchemes + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "system/fvSchemes",
+        "log.synthetic"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "confidence_reasons": [
+        "model pick (numerical_scheme_issue) agrees with card retriever",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message",
+        "weak retrieval margin (0.020 < 0.03)"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "numerical_scheme_issue",
+        "top_score": 0.0833,
+        "margin": 0.0197
+      },
+      "elapsed_s": 35.08,
+      "tok_per_s": 6.21,
+      "prompt_tokens": 2767,
+      "completion_tokens": 218,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_03_good",
+      "mutation_type": "invalid-scheme"
+    },
+    {
+      "case_id": "exp_010_huge_deltaT",
+      "case_type": "controlled_broken",
+      "true": "time_step_or_courant_issue",
+      "top1": "time_step_or_courant_issue",
+      "alts": [
+        "numerical_scheme_issue",
+        "boundary_condition_mistake"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "system/controlDict + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "system/controlDict"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "confidence_reasons": [
+        "model pick (time_step_or_courant_issue) agrees with card retriever",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message",
+        "weak retrieval margin (0.024 < 0.03)"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "time_step_or_courant_issue",
+        "top_score": 0.1023,
+        "margin": 0.0244
+      },
+      "elapsed_s": 26.96,
+      "tok_per_s": 7.86,
+      "prompt_tokens": 2521,
+      "completion_tokens": 212,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_01_good",
+      "mutation_type": "huge-deltaT"
+    },
+    {
+      "case_id": "exp_011_huge_deltaT_simple",
+      "case_type": "controlled_broken",
+      "true": "time_step_or_courant_issue",
+      "top1": "time_step_or_courant_issue",
+      "alts": [
+        "numerical_scheme_issue",
+        "boundary_condition_mistake"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "system/controlDict + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "log.synthetic",
+        "system/controlDict"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "confidence_reasons": [
+        "model pick (time_step_or_courant_issue) agrees with card retriever",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message",
+        "weak retrieval margin (0.005 < 0.03)"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "time_step_or_courant_issue",
+        "top_score": 0.0843,
+        "margin": 0.0049
+      },
+      "elapsed_s": 35.55,
+      "tok_per_s": 6.86,
+      "prompt_tokens": 2776,
+      "completion_tokens": 244,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_03_good",
+      "mutation_type": "huge-deltaT"
+    },
+    {
+      "case_id": "exp_012_dimension_mismatch_U",
+      "case_type": "controlled_broken",
+      "true": "unit_or_dimension_mismatch",
+      "top1": "unit_or_dimension_mismatch",
+      "alts": [
+        "boundary_condition_mistake",
+        "missing_dictionary_entry"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "0/U + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "0/U",
+        "0/p",
+        "constant/physicalProperties",
+        "log.synthetic"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "high",
+      "confidence_reasons": [
+        "model pick (unit_or_dimension_mismatch) agrees with card retriever",
+        "strong retrieval margin (0.055 >= 0.05)",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "unit_or_dimension_mismatch",
+        "top_score": 0.1296,
+        "margin": 0.0551
+      },
+      "elapsed_s": 46.9,
+      "tok_per_s": 8.61,
+      "prompt_tokens": 3101,
+      "completion_tokens": 404,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_01_good",
+      "mutation_type": "dimension-corrupt"
+    },
+    {
+      "case_id": "exp_013_control_good",
+      "case_type": "no_error_control",
+      "true": "no_error_or_insufficient_evidence",
+      "top1": "boundary_condition_mistake",
+      "alts": [
+        "numerical_scheme_issue",
+        "missing_dictionary_entry"
+      ],
+      "top1_ok": false,
+      "top3_ok": false,
+      "expected_evidence_source": "None",
+      "evidence_source_ok": false,
+      "evidence_files_cited": [
+        "0/U",
+        "0/p",
+        "system/blockMeshDict"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "confidence_reasons": [
+        "all citations resolve to real chunks in the prompt",
+        "model pick (boundary_condition_mistake) disagrees with card retriever (numerical_scheme_issue)",
+        "weak retrieval margin (0.022 < 0.03)",
+        "no solver log in the prompt; diagnosis from setup files alone"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "numerical_scheme_issue",
+        "top_score": 0.0817,
+        "margin": 0.0217
+      },
+      "elapsed_s": 34.9,
+      "tok_per_s": 8.77,
+      "prompt_tokens": 2461,
+      "completion_tokens": 306,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_01_good",
+      "mutation_type": "none"
+    },
+    {
+      "case_id": "exp_014_control_good_log",
+      "case_type": "no_error_control",
+      "true": "no_error_or_insufficient_evidence",
+      "top1": "boundary_condition_mistake",
+      "alts": [
+        "numerical_scheme_issue",
+        "missing_dictionary_entry"
+      ],
+      "top1_ok": false,
+      "top3_ok": false,
+      "expected_evidence_source": "log.synthetic",
+      "evidence_source_ok": false,
+      "evidence_files_cited": [
+        "0/U",
+        "0/U",
+        "0/p",
+        "0/p"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "confidence_reasons": [
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "model pick (boundary_condition_mistake) disagrees with card retriever (time_step_or_courant_issue)",
+        "weak retrieval margin (0.020 < 0.03)",
+        "cited evidence does not match any file named in the log (log mentions: ['0.0001', '0.01', '0.1', '0.2'])"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "time_step_or_courant_issue",
+        "top_score": 0.0797,
+        "margin": 0.0201
+      },
+      "elapsed_s": 43.76,
+      "tok_per_s": 8.0,
+      "prompt_tokens": 2419,
+      "completion_tokens": 350,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_02_good",
+      "mutation_type": "none"
+    },
+    {
+      "case_id": "exp_015_partial_0",
+      "case_type": "insufficient_evidence_control",
+      "true": "no_error_or_insufficient_evidence",
+      "top1": "missing_dictionary_entry",
+      "alts": [
+        "boundary_condition_mistake",
+        "no_error_or_insufficient_evidence"
+      ],
+      "top1_ok": false,
+      "top3_ok": true,
+      "expected_evidence_source": "None",
+      "evidence_source_ok": false,
+      "evidence_files_cited": [
+        "file_inventory"
+      ],
+      "cited_file_inventory": true,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "confidence_reasons": [
+        "adequate retrieval margin (0.042)",
+        "all citations resolve to real chunks in the prompt",
+        "model pick (missing_dictionary_entry) disagrees with card retriever (boundary_condition_mistake)",
+        "no solver log in the prompt; diagnosis from setup files alone"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "boundary_condition_mistake",
+        "top_score": 0.108,
+        "margin": 0.0416
+      },
+      "elapsed_s": 28.8,
+      "tok_per_s": 8.23,
+      "prompt_tokens": 2142,
+      "completion_tokens": 237,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [
+        "constant/momentumTransport",
+        "constant/physicalProperties",
+        "system/controlDict",
+        "system/fvSchemes",
+        "system/fvSolution"
+      ],
+      "base_case": "case_03_good",
+      "mutation_type": "none"
+    },
+    {
+      "case_id": "exp_016_partial_system",
+      "case_type": "insufficient_evidence_control",
+      "true": "no_error_or_insufficient_evidence",
+      "top1": "missing_dictionary_entry",
+      "alts": [
+        "boundary_condition_mistake",
+        "no_error_or_insufficient_evidence"
+      ],
+      "top1_ok": false,
+      "top3_ok": true,
+      "expected_evidence_source": "None",
+      "evidence_source_ok": false,
+      "evidence_files_cited": [
+        "file_inventory"
+      ],
+      "cited_file_inventory": true,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "low",
+      "confidence_reasons": [
+        "adequate retrieval margin (0.038)",
+        "all citations resolve to real chunks in the prompt",
+        "model pick (missing_dictionary_entry) disagrees with card retriever (numerical_scheme_issue)",
+        "no solver log in the prompt; diagnosis from setup files alone"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "numerical_scheme_issue",
+        "top_score": 0.1125,
+        "margin": 0.0376
+      },
+      "elapsed_s": 30.33,
+      "tok_per_s": 7.48,
+      "prompt_tokens": 2649,
+      "completion_tokens": 227,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [
+        "0/U",
+        "0/p",
+        "constant/physicalProperties"
+      ],
+      "base_case": "case_01_good",
+      "mutation_type": "none"
+    },
+    {
+      "case_id": "exp_017_dimension_mismatch_nu",
+      "case_type": "controlled_broken",
+      "true": "unit_or_dimension_mismatch",
+      "top1": "unit_or_dimension_mismatch",
+      "alts": [
+        "missing_dictionary_entry",
+        "numerical_scheme_issue"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "constant/physicalProperties + log.synthetic",
+      "evidence_source_ok": true,
+      "evidence_files_cited": [
+        "constant/physicalProperties",
+        "log.synthetic"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "high",
+      "confidence_reasons": [
+        "model pick (unit_or_dimension_mismatch) agrees with card retriever",
+        "adequate retrieval margin (0.043)",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence file is named in the log error message"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "unit_or_dimension_mismatch",
+        "top_score": 0.1211,
+        "margin": 0.0431
+      },
+      "elapsed_s": 36.17,
+      "tok_per_s": 7.3,
+      "prompt_tokens": 3350,
+      "completion_tokens": 264,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "case_03_good",
+      "mutation_type": "dimension-corrupt"
+    },
+    {
+      "case_id": "public_val_001_bc",
+      "case_type": "public_log_validation",
+      "true": "boundary_condition_mistake",
+      "top1": "boundary_condition_mistake",
+      "alts": [
+        "missing_dictionary_entry",
+        "no_error_or_insufficient_evidence"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "public_log",
+      "evidence_source_ok": false,
+      "evidence_files_cited": [
+        "log.public_val"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "confidence_reasons": [
+        "model pick (boundary_condition_mistake) agrees with card retriever",
+        "strong retrieval margin (0.065 >= 0.05)",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence does not match any file named in the log (log mentions: ['0.360319'])"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "boundary_condition_mistake",
+        "top_score": 0.1142,
+        "margin": 0.0652
+      },
+      "elapsed_s": 21.63,
+      "tok_per_s": 9.06,
+      "prompt_tokens": 1609,
+      "completion_tokens": 196,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 1,
+      "missing_expected_files": [],
+      "base_case": "None",
+      "mutation_type": "None"
+    },
+    {
+      "case_id": "public_val_002_missing",
+      "case_type": "public_log_validation",
+      "true": "missing_dictionary_entry",
+      "top1": "missing_dictionary_entry",
+      "alts": [
+        "no_error_or_insufficient_evidence",
+        "unit_or_dimension_mismatch"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "public_log",
+      "evidence_source_ok": false,
+      "evidence_files_cited": [
+        "log.public_val"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "confidence_reasons": [
+        "model pick (missing_dictionary_entry) agrees with card retriever",
+        "strong retrieval margin (0.104 >= 0.05)",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "cited evidence does not match any file named in the log (log mentions: ['constant/transportProperties'])"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "missing_dictionary_entry",
+        "top_score": 0.1361,
+        "margin": 0.1045
+      },
+      "elapsed_s": 23.19,
+      "tok_per_s": 8.93,
+      "prompt_tokens": 1750,
+      "completion_tokens": 207,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 2,
+      "missing_expected_files": [],
+      "base_case": "None",
+      "mutation_type": "None"
+    },
+    {
+      "case_id": "public_val_003_scheme",
+      "case_type": "public_log_validation",
+      "true": "numerical_scheme_issue",
+      "top1": "missing_dictionary_entry",
+      "alts": [
+        "numerical_scheme_issue",
+        "boundary_condition_mistake"
+      ],
+      "top1_ok": false,
+      "top3_ok": true,
+      "expected_evidence_source": "public_log",
+      "evidence_source_ok": false,
+      "evidence_files_cited": [
+        "log.public_val"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "confidence_reasons": [
+        "model pick (missing_dictionary_entry) agrees with card retriever",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "weak retrieval margin (0.016 < 0.03)"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "missing_dictionary_entry",
+        "top_score": 0.0654,
+        "margin": 0.0163
+      },
+      "elapsed_s": 16.13,
+      "tok_per_s": 9.79,
+      "prompt_tokens": 787,
+      "completion_tokens": 158,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "None",
+      "mutation_type": "None"
+    },
+    {
+      "case_id": "public_val_004_time",
+      "case_type": "public_log_validation",
+      "true": "time_step_or_courant_issue",
+      "top1": "time_step_or_courant_issue",
+      "alts": [
+        "numerical_scheme_issue",
+        "unit_or_dimension_mismatch"
+      ],
+      "top1_ok": true,
+      "top3_ok": true,
+      "expected_evidence_source": "public_log",
+      "evidence_source_ok": false,
+      "evidence_files_cited": [
+        "log.public_val"
+      ],
+      "cited_file_inventory": false,
+      "cited_public_example_id": [],
+      "model_confidence": "high",
+      "derived_confidence": "medium",
+      "confidence_reasons": [
+        "model pick (time_step_or_courant_issue) agrees with card retriever",
+        "solver log present in the prompt",
+        "all citations resolve to real chunks in the prompt",
+        "weak retrieval margin (0.000 < 0.03)"
+      ],
+      "abstention_recommended": false,
+      "selector_signal": {
+        "top_category": "time_step_or_courant_issue",
+        "top_score": 0.0155,
+        "margin": 0.0003
+      },
+      "elapsed_s": 18.13,
+      "tok_per_s": 9.98,
+      "prompt_tokens": 808,
+      "completion_tokens": 181,
+      "schema_valid": true,
+      "schema_errors": [],
+      "citation_validity": {
+        "all_cited_files_exist": true,
+        "all_line_ranges_exist": true,
+        "invalid_citations": []
+      },
+      "n_public_examples_in_prompt": 0,
+      "missing_expected_files": [],
+      "base_case": "None",
+      "mutation_type": "None"
+    }
+  ]
+}

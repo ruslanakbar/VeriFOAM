@@ -1,0 +1,61 @@
+{
+  "case_id": "exp_015_partial_0",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2142,
+  "completion_tokens": 237,
+  "elapsed_s": 28.8,
+  "tok_per_s": 8.23,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"boundary_condition_mistake\",\n    \"no_error_or_insufficient_evidence\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"file_inventory\",\n      \"line_start\": 1,\n      \"line_end\": 5\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Ensure all required system and constant dictionaries (controlDict, fvSchemes, fvSolution, physicalProperties, momentumTransport) are present and correctly configured.\",\n    \"Verify that the boundary condition types used (freestreamVelocity, noSlip, freestream, nutUSpaldingWallFunction) are defined in the appropriate dictionary files (e.g., constant/polyMesh/boundary or specific BC libraries).\",\n    \"Check the dimensions and units consistency across all fields (U, nuTilda, nut) and ensure they match the physical problem being solved.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "boundary_condition_mistake",
+      "no_error_or_insufficient_evidence"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "file_inventory",
+        "line_start": 1,
+        "line_end": 5
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Ensure all required system and constant dictionaries (controlDict, fvSchemes, fvSolution, physicalProperties, momentumTransport) are present and correctly configured.",
+      "Verify that the boundary condition types used (freestreamVelocity, noSlip, freestream, nutUSpaldingWallFunction) are defined in the appropriate dictionary files (e.g., constant/polyMesh/boundary or specific BC libraries).",
+      "Check the dimensions and units consistency across all fields (U, nuTilda, nut) and ensure they match the physical problem being solved."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "low",
+  "confidence_reasons": [
+    "adequate retrieval margin (0.042)",
+    "all citations resolve to real chunks in the prompt",
+    "model pick (missing_dictionary_entry) disagrees with card retriever (boundary_condition_mistake)",
+    "no solver log in the prompt; diagnosis from setup files alone"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "boundary_condition_mistake",
+    "top_score": 0.108,
+    "margin": 0.0416
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "insufficient_evidence_control",
+  "true_category": "no_error_or_insufficient_evidence",
+  "expected_evidence_source": "None",
+  "expected_fault_file": "None",
+  "base_case": "case_03_good",
+  "mutation_type": "none",
+  "raw_issue_category": "missing_dictionary_entry",
+  "final_issue_category": "missing_dictionary_entry",
+  "final_abstention_recommended": false,
+  "final_decision_reasons": [
+    "Alias trigger (file_inventory Missing expected file) fired for category missing_dictionary_entry."
+  ]
+}

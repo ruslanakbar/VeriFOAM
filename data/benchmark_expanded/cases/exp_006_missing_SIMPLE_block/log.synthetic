@@ -1,0 +1,2 @@
+# SYNTHETIC DIAGNOSTIC LOG -- not produced by a real solver run.
+--> FOAM FATAL IO ERROR: keyword SIMPLE is undefined in dictionary system/fvSolution

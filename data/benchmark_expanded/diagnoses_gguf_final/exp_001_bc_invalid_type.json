@@ -1,0 +1,66 @@
+{
+  "case_id": "exp_001_bc_invalid_type",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2514,
+  "completion_tokens": 223,
+  "elapsed_s": 34.12,
+  "tok_per_s": 6.54,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"unit_or_dimension_mismatch\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 3,\n      \"line_end\": 3\n    },\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 15,\n      \"line_end\": 19\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify the exact syntax and allowed types for boundary conditions in the specific solver being used (e.g., icoFoam).\",\n    \"Check if 'movingWall' is a valid patch name in blockMeshDict and if the corresponding boundary condition type ('fixed') is supported for the 'movingWall' patch.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "unit_or_dimension_mismatch"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 3,
+        "line_end": 3
+      },
+      {
+        "file_path": "0/U",
+        "line_start": 15,
+        "line_end": 19
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify the exact syntax and allowed types for boundary conditions in the specific solver being used (e.g., icoFoam).",
+      "Check if 'movingWall' is a valid patch name in blockMeshDict and if the corresponding boundary condition type ('fixed') is supported for the 'movingWall' patch."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "model pick (boundary_condition_mistake) agrees with card retriever",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message",
+    "weak retrieval margin (0.015 < 0.03)"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "boundary_condition_mistake",
+    "top_score": 0.0882,
+    "margin": 0.0152
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "controlled_broken",
+  "true_category": "boundary_condition_mistake",
+  "expected_evidence_source": "0/U + log.synthetic",
+  "expected_fault_file": "0/U",
+  "base_case": "case_01_good",
+  "mutation_type": "invalid-type",
+  "raw_issue_category": "boundary_condition_mistake",
+  "final_issue_category": "boundary_condition_mistake",
+  "final_abstention_recommended": false,
+  "final_decision_reasons": [
+    "Trigger 'Unknown patchField type' fired for category boundary_condition_mistake."
+  ]
+}

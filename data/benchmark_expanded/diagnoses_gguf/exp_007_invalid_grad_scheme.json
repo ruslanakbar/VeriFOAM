@@ -1,0 +1,61 @@
+{
+  "case_id": "exp_007_invalid_grad_scheme",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2519,
+  "completion_tokens": 228,
+  "elapsed_s": 29.22,
+  "tok_per_s": 7.8,
+  "raw_response": "{\n  \"issue_category\": \"numerical_scheme_issue\",\n  \"alternate_categories\": [\n    \"boundary_condition_mistake\",\n    \"missing_dictionary_entry\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 3,\n      \"line_end\": 3\n    },\n    {\n      \"file_path\": \"system/fvSchemes\",\n      \"line_start\": 13,\n      \"line_end\": 18\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that 'notARealScheme' is a valid scheme name supported by the specific solver being used (e.g., icoFoam).\",\n    \"Check the documentation for the solver to confirm the required grad scheme for pressure.\",\n    \"Ensure all boundary conditions (movingWall, fixedWalls) are correctly defined for the chosen solver.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "numerical_scheme_issue",
+    "alternate_categories": [
+      "boundary_condition_mistake",
+      "missing_dictionary_entry"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 3,
+        "line_end": 3
+      },
+      {
+        "file_path": "system/fvSchemes",
+        "line_start": 13,
+        "line_end": 18
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that 'notARealScheme' is a valid scheme name supported by the specific solver being used (e.g., icoFoam).",
+      "Check the documentation for the solver to confirm the required grad scheme for pressure.",
+      "Ensure all boundary conditions (movingWall, fixedWalls) are correctly defined for the chosen solver."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "model pick (numerical_scheme_issue) agrees with card retriever",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message",
+    "weak retrieval margin (0.006 < 0.03)"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "numerical_scheme_issue",
+    "top_score": 0.0786,
+    "margin": 0.0059
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "controlled_broken",
+  "true_category": "numerical_scheme_issue",
+  "expected_evidence_source": "system/fvSchemes + log.synthetic",
+  "expected_fault_file": "system/fvSchemes",
+  "base_case": "case_01_good",
+  "mutation_type": "invalid-scheme"
+}

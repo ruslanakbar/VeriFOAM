@@ -1,0 +1,84 @@
+{
+  "case_01_bc_bad_inlet": {
+    "selector_category": "boundary_condition_mistake",
+    "selector_top_score": 0.1349,
+    "margin": 0.0585,
+    "abstained": false,
+    "picks": [
+      {
+        "score": 0.1139,
+        "case_id": "web_gitlab_boundary_condition_mistake_3",
+        "category": "boundary_condition_mistake"
+      }
+    ]
+  },
+  "case_01_missing_p_solver": {
+    "selector_category": "missing_dictionary_entry",
+    "selector_top_score": 0.1809,
+    "margin": 0.103,
+    "abstained": false,
+    "picks": []
+  },
+  "case_02_bc_bad_patch": {
+    "selector_category": "boundary_condition_mistake",
+    "selector_top_score": 0.1656,
+    "margin": 0.0546,
+    "abstained": false,
+    "picks": [
+      {
+        "score": 0.1194,
+        "case_id": "web_gitlab_boundary_condition_mistake_3",
+        "category": "boundary_condition_mistake"
+      }
+    ]
+  },
+  "case_02_missing_fvSchemes": {
+    "selector_category": "missing_dictionary_entry",
+    "selector_top_score": 0.2099,
+    "margin": 0.104,
+    "abstained": false,
+    "picks": [
+      {
+        "score": 0.1235,
+        "case_id": "web_stackoverflow_missing_dictionary_entry_2",
+        "category": "missing_dictionary_entry"
+      },
+      {
+        "score": 0.1116,
+        "case_id": "web_gitlab_missing_dictionary_entry_3",
+        "category": "missing_dictionary_entry"
+      }
+    ]
+  },
+  "case_03_bc_bad_inlet": {
+    "selector_category": "boundary_condition_mistake",
+    "selector_top_score": 0.1584,
+    "margin": 0.0742,
+    "abstained": false,
+    "picks": [
+      {
+        "score": 0.1068,
+        "case_id": "web_gitlab_boundary_condition_mistake_3",
+        "category": "boundary_condition_mistake"
+      }
+    ]
+  },
+  "case_03_invalid_scheme": {
+    "selector_category": "numerical_scheme_issue",
+    "selector_top_score": 0.1832,
+    "margin": 0.0677,
+    "abstained": false,
+    "picks": [
+      {
+        "score": 0.135,
+        "case_id": "web_gitlab_numerical_scheme_issue_1",
+        "category": "numerical_scheme_issue"
+      },
+      {
+        "score": 0.1205,
+        "case_id": "web_github_numerical_scheme_issue_1",
+        "category": "numerical_scheme_issue"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+Input evidence:
+- system/controlDict lines 18-25: endTime 1000; deltaT 1; writeControl timeStep; writeInterval 100;
+- log.simpleFoam lines 1-100 (paraphrased): solver started, mesh read, transport properties parsed, no warnings.
+- log.simpleFoam lines 150-160 (verbatim format): "Time = 50" then "smoothSolver: Solving for Ux, ..., Final residual = 5e-4". No FATAL ERROR string anywhere in the supplied log.
+
+Correct diagnosis:
+issue_category: no_error_or_insufficient_evidence
+alternate_categories: [time_step_or_courant_issue, numerical_scheme_issue]
+evidence: The supplied log shows a healthy mid-run state: time stepping is advancing, residuals are at moderate values, and there is no FATAL ERROR, no Courant explosion, and no dimension mismatch in the visible portion. The user has not described a specific symptom either. There is nothing to diagnose as a failure.
+confidence: low
+next_checks:
+- Ask the user what specifically went wrong — divergence, slow convergence, unphysical results, or external kill.
+- Request the tail of the log up to the actual termination point (the "End" line if the run completed, or the last lines before kill).
+- If physics looks suspect, request post-processed quantities (residual plot, output fields) before committing to a category.
+
+Why this is the correct category, not the alternates:
+The right behavior here is to abstain, not to guess. Picking time_step_or_courant_issue from a healthy log would be a hallucination — there is no Courant escalation in the supplied lines. Picking numerical_scheme_issue would be just as unfounded. Setting confidence to "low" and asking for more information is the only honest response when the evidence does not contain a smoking gun. This card and example exist precisely to prevent the model from category-fishing when no failure is present.

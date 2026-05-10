@@ -1,0 +1,54 @@
+{
+  "case_id": "case_03_bc_bad_inlet",
+  "prompt_tokens": 3611,
+  "completion_tokens": 243,
+  "elapsed_s": 91.3,
+  "tok_per_s": 2.66,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"no_error_or_insufficient_evidence\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 15,\n      \"line_end\": 19\n    },\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 14,\n      \"line_end\": 21\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Review the mesh definition (constant/polyMesh/boundary) to confirm the patch type for 'inlet'.\",\n    \"Ensure the BC type 'fixed' is valid for the 'inlet' patch type as defined in the mesh.\",\n    \"Check if the solver supports the 'fixed' type for the 'inlet' patch, as the synthetic log suggests it might not.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "no_error_or_insufficient_evidence"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "0/U",
+        "line_start": 15,
+        "line_end": 19
+      },
+      {
+        "file_path": "log.synthetic",
+        "line_start": 14,
+        "line_end": 21
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Review the mesh definition (constant/polyMesh/boundary) to confirm the patch type for 'inlet'.",
+      "Ensure the BC type 'fixed' is valid for the 'inlet' patch type as defined in the mesh.",
+      "Check if the solver supports the 'fixed' type for the 'inlet' patch, as the synthetic log suggests it might not."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "high",
+  "confidence_reasons": [
+    "model pick (boundary_condition_mistake) agrees with card retriever",
+    "strong retrieval margin (0.077 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "boundary_condition_mistake",
+    "top_score": 0.1626,
+    "margin": 0.0774
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

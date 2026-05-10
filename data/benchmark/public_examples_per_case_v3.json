@@ -1,0 +1,96 @@
+{
+  "case_01_bc_bad_inlet": {
+    "truth": "boundary_condition_mistake",
+    "has_inventory": false,
+    "selector_category": "boundary_condition_mistake",
+    "selector_top_score": 0.1349,
+    "margin": 0.0585,
+    "abstained": false,
+    "picks": [
+      {
+        "score": 0.1139,
+        "case_id": "web_gitlab_boundary_condition_mistake_3",
+        "category": "boundary_condition_mistake"
+      }
+    ]
+  },
+  "case_01_missing_p_solver": {
+    "truth": "missing_dictionary_entry",
+    "has_inventory": false,
+    "selector_category": "missing_dictionary_entry",
+    "selector_top_score": 0.1809,
+    "margin": 0.103,
+    "abstained": false,
+    "picks": []
+  },
+  "case_02_bc_bad_patch": {
+    "truth": "boundary_condition_mistake",
+    "has_inventory": false,
+    "selector_category": "boundary_condition_mistake",
+    "selector_top_score": 0.1656,
+    "margin": 0.0546,
+    "abstained": false,
+    "picks": [
+      {
+        "score": 0.1194,
+        "case_id": "web_gitlab_boundary_condition_mistake_3",
+        "category": "boundary_condition_mistake"
+      }
+    ]
+  },
+  "case_02_missing_fvSchemes": {
+    "truth": "missing_dictionary_entry",
+    "has_inventory": true,
+    "selector_category": "missing_dictionary_entry",
+    "selector_top_score": 0.2099,
+    "margin": 0.104,
+    "abstained": false,
+    "picks": [
+      {
+        "score": 0.1235,
+        "case_id": "web_stackoverflow_missing_dictionary_entry_2",
+        "category": "missing_dictionary_entry"
+      },
+      {
+        "score": 0.1116,
+        "case_id": "web_gitlab_missing_dictionary_entry_3",
+        "category": "missing_dictionary_entry"
+      }
+    ]
+  },
+  "case_03_bc_bad_inlet": {
+    "truth": "boundary_condition_mistake",
+    "has_inventory": true,
+    "selector_category": "boundary_condition_mistake",
+    "selector_top_score": 0.1592,
+    "margin": 0.0748,
+    "abstained": false,
+    "picks": [
+      {
+        "score": 0.1066,
+        "case_id": "web_gitlab_boundary_condition_mistake_3",
+        "category": "boundary_condition_mistake"
+      }
+    ]
+  },
+  "case_03_invalid_scheme": {
+    "truth": "numerical_scheme_issue",
+    "has_inventory": true,
+    "selector_category": "numerical_scheme_issue",
+    "selector_top_score": 0.1833,
+    "margin": 0.067,
+    "abstained": false,
+    "picks": [
+      {
+        "score": 0.1347,
+        "case_id": "web_gitlab_numerical_scheme_issue_1",
+        "category": "numerical_scheme_issue"
+      },
+      {
+        "score": 0.1207,
+        "case_id": "web_github_numerical_scheme_issue_1",
+        "category": "numerical_scheme_issue"
+      }
+    ]
+  }
+}

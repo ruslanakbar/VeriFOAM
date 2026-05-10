@@ -1,0 +1,31 @@
+# SYNTHETIC DIAGNOSTIC LOG -- not produced by a real solver run.
+# Authored 2026-05-08 to test VeriFoam's response to a missing solver block.
+# Error pattern verified against OpenFOAM-dev source:
+#   src/OpenFOAM/db/dictionary/dictionary.C line 962 ("or is not a dictionary")
+
+Build  : OpenFOAM-10
+Exec   : icoFoam
+Date   : May 08 2026
+Time   : 12:05:00
+Case   : /case/case_01_missing_p_solver
+
+Create mesh for time = 0
+
+Reading transportProperties
+Reading field p
+Reading field U
+Calculating face flux field phi
+
+Starting time loop
+Time = 0.005
+
+
+--> FOAM FATAL IO ERROR:
+keyword p is undefined in dictionary "/case/case_01_missing_p_solver/system/fvSolution.solvers" or is not a dictionary
+
+file: /case/case_01_missing_p_solver/system/fvSolution.solvers from line 7 to line 30.
+
+    From function const Foam::dictionary& Foam::dictionary::subDict(const Foam::word&) const
+    in file db/dictionary/dictionary.C at line 962.
+
+FOAM exiting

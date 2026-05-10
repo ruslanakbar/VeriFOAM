@@ -1,0 +1,54 @@
+{
+  "case_id": "case_03_invalid_scheme",
+  "prompt_tokens": 3654,
+  "completion_tokens": 253,
+  "elapsed_s": 96.02,
+  "tok_per_s": 2.63,
+  "raw_response": "{\n  \"issue_category\": \"numerical_scheme_issue\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"no_error_or_insufficient_evidence\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"system/fvSchemes\",\n      \"line_start\": 13,\n      \"line_end\": 18\n    },\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 21,\n      \"line_end\": 27\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Review system/fvSchemes for any non-standard or misspelled scheme names, especially in gradSchemes or divSchemes.\",\n    \"Ensure that any scheme used (e.g., 'linearUpwind') is correctly defined or available for the specific solver being used (simpleFoam).\",\n    \"If the error persists, check if the solver requires specific interpolation schemes that might be missing from system/fvSchemes.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "numerical_scheme_issue",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "no_error_or_insufficient_evidence"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "system/fvSchemes",
+        "line_start": 13,
+        "line_end": 18
+      },
+      {
+        "file_path": "log.synthetic",
+        "line_start": 21,
+        "line_end": 27
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Review system/fvSchemes for any non-standard or misspelled scheme names, especially in gradSchemes or divSchemes.",
+      "Ensure that any scheme used (e.g., 'linearUpwind') is correctly defined or available for the specific solver being used (simpleFoam).",
+      "If the error persists, check if the solver requires specific interpolation schemes that might be missing from system/fvSchemes."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "high",
+  "confidence_reasons": [
+    "model pick (numerical_scheme_issue) agrees with card retriever",
+    "strong retrieval margin (0.065 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "numerical_scheme_issue",
+    "top_score": 0.1854,
+    "margin": 0.0655
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

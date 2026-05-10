@@ -1,0 +1,72 @@
+{
+  "case_id": "exp_002_bc_patch_mismatch",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2521,
+  "completion_tokens": 286,
+  "elapsed_s": 44.87,
+  "tok_per_s": 6.37,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"unit_or_dimension_mismatch\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 1,\n      \"line_end\": 3\n    },\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 15,\n      \"line_end\": 19\n    },\n    {\n      \"file_path\": \"system/blockMeshDict\",\n      \"line_start\": 31,\n      \"line_end\": 35\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that the patch name 'movingWall_error' in 0/U matches the patch name defined in system/blockMeshDict.\",\n    \"Ensure that the boundary condition type 'fixedValue' is appropriate for the physical setup, especially if the wall is moving.\",\n    \"Check if the boundary condition 'movingWall_error' is correctly defined in the boundary section of 0/U for all relevant faces.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "unit_or_dimension_mismatch"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 1,
+        "line_end": 3
+      },
+      {
+        "file_path": "0/U",
+        "line_start": 15,
+        "line_end": 19
+      },
+      {
+        "file_path": "system/blockMeshDict",
+        "line_start": 31,
+        "line_end": 35
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that the patch name 'movingWall_error' in 0/U matches the patch name defined in system/blockMeshDict.",
+      "Ensure that the boundary condition type 'fixedValue' is appropriate for the physical setup, especially if the wall is moving.",
+      "Check if the boundary condition 'movingWall_error' is correctly defined in the boundary section of 0/U for all relevant faces."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "model pick (boundary_condition_mistake) agrees with card retriever",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message",
+    "weak retrieval margin (0.008 < 0.03)"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "boundary_condition_mistake",
+    "top_score": 0.0817,
+    "margin": 0.0081
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "controlled_broken",
+  "true_category": "boundary_condition_mistake",
+  "expected_evidence_source": "0/U + log.synthetic",
+  "expected_fault_file": "0/U",
+  "base_case": "case_01_good",
+  "mutation_type": "patch-mismatch",
+  "raw_issue_category": "boundary_condition_mistake",
+  "final_issue_category": "boundary_condition_mistake",
+  "final_abstention_recommended": false,
+  "final_decision_reasons": [
+    "Trigger 'patch .* not found' fired for category boundary_condition_mistake."
+  ]
+}

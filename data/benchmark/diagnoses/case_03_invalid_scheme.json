@@ -1,0 +1,47 @@
+{
+  "case_id": "case_03_invalid_scheme",
+  "prompt_tokens": 2564,
+  "completion_tokens": 159,
+  "elapsed_s": 55.45,
+  "tok_per_s": 2.87,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"boundary_condition_mistake\",\n    \"numerical_scheme_issue\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"system/fvSolution\",\n      \"line_start\": 12,\n      \"line_end\": 12\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Check the definition of the 'p' solver block in system/fvSolution.\",\n    \"Ensure all required fields (like 'p' for pressure) are defined in fvSolution.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "boundary_condition_mistake",
+      "numerical_scheme_issue"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "system/fvSolution",
+        "line_start": 12,
+        "line_end": 12
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Check the definition of the 'p' solver block in system/fvSolution.",
+      "Ensure all required fields (like 'p' for pressure) are defined in fvSolution."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "low",
+  "confidence_reasons": [
+    "all citations resolve to real chunks in the prompt",
+    "model pick (missing_dictionary_entry) disagrees with card retriever (numerical_scheme_issue)",
+    "weak retrieval margin (0.017 < 0.03)",
+    "no solver log in the prompt; diagnosis from setup files alone"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "numerical_scheme_issue",
+    "top_score": 0.0819,
+    "margin": 0.0165
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

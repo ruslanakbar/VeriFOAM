@@ -1,0 +1,60 @@
+{
+  "case_id": "case_01_bc_bad_inlet",
+  "backend": "llama-cpp",
+  "prompt_tokens": 3817,
+  "completion_tokens": 327,
+  "elapsed_s": 73.26,
+  "tok_per_s": 4.46,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"numerical_scheme_issue\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 15,\n      \"line_end\": 19\n    },\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 21,\n      \"line_end\": 27\n    },\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 21,\n      \"line_end\": 30\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Review the log.synthetic error: 'Unknown patchField type fixed for patch type wall'. This indicates that the type 'fixed' used in 0/U for 'movingWall' is not recognized by the solver.\",\n    \"Check the valid patchField types listed in the synthetic log (e.g., codedFixedValue, fixedValue, zeroGradient) and correct the BC type in 0/U for 'movingWall'.\",\n    \"Verify that the BC types used in 0/U (fixed, noSlip, empty) are compatible with the mesh patch types defined in system/blockMeshDict (wall, empty).\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "numerical_scheme_issue"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "0/U",
+        "line_start": 15,
+        "line_end": 19
+      },
+      {
+        "file_path": "log.synthetic",
+        "line_start": 21,
+        "line_end": 27
+      },
+      {
+        "file_path": "0/U",
+        "line_start": 21,
+        "line_end": 30
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Review the log.synthetic error: 'Unknown patchField type fixed for patch type wall'. This indicates that the type 'fixed' used in 0/U for 'movingWall' is not recognized by the solver.",
+      "Check the valid patchField types listed in the synthetic log (e.g., codedFixedValue, fixedValue, zeroGradient) and correct the BC type in 0/U for 'movingWall'.",
+      "Verify that the BC types used in 0/U (fixed, noSlip, empty) are compatible with the mesh patch types defined in system/blockMeshDict (wall, empty)."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "high",
+  "confidence_reasons": [
+    "model pick (boundary_condition_mistake) agrees with card retriever",
+    "strong retrieval margin (0.058 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "boundary_condition_mistake",
+    "top_score": 0.1349,
+    "margin": 0.0585
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

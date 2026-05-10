@@ -1,0 +1,11 @@
+{
+  "case_id": "public_val_002_missing",
+  "case_type": "public_log_validation",
+  "true_category": "missing_dictionary_entry",
+  "source_url": "https://develop.openfoam.com/Development/OpenFOAM-plus/-/issues/992",
+  "evidence_excerpt": "Executing: pimpleFoam -postProcess -> --> FOAM FATAL IO ERROR: keyword transportModel is undefined in dictionary \".../constant/transportProperties\"",
+  "portability_note": "stock_openfoam",
+  "confirmed_status": "confirmed",
+  "is_reproducible": false,
+  "use_for": "public-log-only validation, not full benchmark ground truth"
+}

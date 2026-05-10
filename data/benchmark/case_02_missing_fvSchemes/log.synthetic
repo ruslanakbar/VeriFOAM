@@ -1,0 +1,33 @@
+# SYNTHETIC DIAGNOSTIC LOG -- not produced by a real solver run.
+# Authored 2026-05-08 to test VeriFoam on a deleted required dictionary file.
+# Error pattern verified against OpenFOAM-dev source:
+#   src/OpenFOAM/db/dictionary/dictionary.C ("keyword X is undefined in dictionary Y")
+# Note: when fvSchemes is missing entirely, the dictionary read attempt fails with
+# the generic IOerror; the synthetic log below combines that with the canonical
+# missing-keyword wording for retrieval-friendliness.
+
+Build  : OpenFOAM-10
+Exec   : icoFoam
+Date   : May 08 2026
+Case   : /case/case_02_missing_fvSchemes
+
+Create mesh for time = 0
+
+Reading transportProperties
+Reading field p
+Reading field U
+
+
+--> FOAM FATAL IO ERROR:
+cannot find file "/case/case_02_missing_fvSchemes/system/fvSchemes"
+
+    From function virtual bool Foam::regIOobject::readHeaderOk() const
+    in file db/regIOobject/regIOobjectRead.C
+
+--> FOAM FATAL IO ERROR:
+keyword divSchemes is undefined in dictionary "/case/case_02_missing_fvSchemes/system/fvSchemes"
+
+    From function const Foam::dictionary& Foam::dictionary::subDict(const Foam::word&) const
+    in file db/dictionary/dictionary.C at line 962.
+
+FOAM exiting

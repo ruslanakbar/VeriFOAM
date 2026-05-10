@@ -1,0 +1,47 @@
+# SYNTHETIC DIAGNOSTIC LOG -- not produced by a real solver run.
+# Authored 2026-05-08 to test VeriFoam's response to known OpenFOAM error signatures.
+# Error pattern verified against OpenFOAM-dev source:
+#   src/finiteVolume/fields/fvPatchFields/fvPatchField/fvPatchFieldNew.C lines 139-142
+
+Build  : OpenFOAM-10
+Exec   : icoFoam
+Date   : May 08 2026
+Time   : 12:00:00
+Host   : synthetic
+Case   : /case/case_01_bc_bad_inlet
+nProcs : 1
+
+Create mesh for time = 0
+
+Reading transportProperties
+Reading field p
+Reading field U
+
+
+--> FOAM FATAL IO ERROR:
+Unknown patchField type fixed for patch type wall
+
+Valid patchField types are :
+
+46
+(
+calculated
+codedFixedValue
+codedMixed
+fixedValue
+zeroGradient
+inletOutlet
+slip
+noSlip
+empty
+symmetry
+... (truncated for synthetic log)
+)
+
+
+file: /case/case_01_bc_bad_inlet/0/U.boundaryField.movingWall from line 35 to line 38.
+
+    From function static Foam::tmp<Foam::fvPatchField<Type>> Foam::fvPatchField<Type>::New(const fvPatch&, const DimensionedField<Type, volMesh>&, const dictionary&)
+    in file fields/fvPatchFields/fvPatchField/fvPatchFieldNew.C at line 145.
+
+FOAM exiting

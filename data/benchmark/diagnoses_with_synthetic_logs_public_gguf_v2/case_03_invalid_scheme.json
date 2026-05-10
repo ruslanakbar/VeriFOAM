@@ -1,0 +1,55 @@
+{
+  "case_id": "case_03_invalid_scheme",
+  "backend": "llama-cpp",
+  "prompt_tokens": 4134,
+  "completion_tokens": 284,
+  "elapsed_s": 47.3,
+  "tok_per_s": 6.0,
+  "raw_response": "{\n  \"issue_category\": \"numerical_scheme_issue\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"no_error_or_insufficient_evidence\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"system/fvSchemes\",\n      \"line_start\": 13,\n      \"line_end\": 18\n    },\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 21,\n      \"line_end\": 27\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Review system/fvSchemes for all entries using 'notARealScheme' and replace them with valid schemes listed in the synthetic log (e.g., 'linear', 'upwind').\",\n    \"Check system/fvSchemes for the 'gradSchemes' default setting, as it is set to 'notARealScheme' and this is likely the root cause of the fatal error.\",\n    \"Ensure that all schemes used in divSchemes (e.g., 'linearUpwind') are correctly defined and available for the specific solver being run (simpleFoam).\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "numerical_scheme_issue",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "no_error_or_insufficient_evidence"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "system/fvSchemes",
+        "line_start": 13,
+        "line_end": 18
+      },
+      {
+        "file_path": "log.synthetic",
+        "line_start": 21,
+        "line_end": 27
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Review system/fvSchemes for all entries using 'notARealScheme' and replace them with valid schemes listed in the synthetic log (e.g., 'linear', 'upwind').",
+      "Check system/fvSchemes for the 'gradSchemes' default setting, as it is set to 'notARealScheme' and this is likely the root cause of the fatal error.",
+      "Ensure that all schemes used in divSchemes (e.g., 'linearUpwind') are correctly defined and available for the specific solver being run (simpleFoam)."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "high",
+  "confidence_reasons": [
+    "model pick (numerical_scheme_issue) agrees with card retriever",
+    "strong retrieval margin (0.068 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "numerical_scheme_issue",
+    "top_score": 0.1832,
+    "margin": 0.0677
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

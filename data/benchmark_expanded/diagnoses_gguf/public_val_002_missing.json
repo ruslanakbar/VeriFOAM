@@ -1,0 +1,56 @@
+{
+  "case_id": "public_val_002_missing",
+  "backend": "llama-cpp",
+  "prompt_tokens": 1750,
+  "completion_tokens": 207,
+  "elapsed_s": 23.19,
+  "tok_per_s": 8.93,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"no_error_or_insufficient_evidence\",\n    \"unit_or_dimension_mismatch\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.public_val\",\n      \"line_start\": 1,\n      \"line_end\": 4\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that the 'constant/transportProperties' dictionary exists in the case structure.\",\n    \"Ensure that the 'transportModel' keyword is correctly defined within 'constant/transportProperties' for the specific solver being used (pimpleFoam).\",\n    \"If the file exists, check for typos in the keyword name 'transportModel' against the OpenFOAM documentation for pimpleFoam.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "no_error_or_insufficient_evidence",
+      "unit_or_dimension_mismatch"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.public_val",
+        "line_start": 1,
+        "line_end": 4
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that the 'constant/transportProperties' dictionary exists in the case structure.",
+      "Ensure that the 'transportModel' keyword is correctly defined within 'constant/transportProperties' for the specific solver being used (pimpleFoam).",
+      "If the file exists, check for typos in the keyword name 'transportModel' against the OpenFOAM documentation for pimpleFoam."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "model pick (missing_dictionary_entry) agrees with card retriever",
+    "strong retrieval margin (0.104 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence does not match any file named in the log (log mentions: ['constant/transportProperties'])"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "missing_dictionary_entry",
+    "top_score": 0.1361,
+    "margin": 0.1045
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "public_log_validation",
+  "true_category": "missing_dictionary_entry",
+  "expected_evidence_source": "public_log",
+  "expected_fault_file": "constant/transportProperties",
+  "base_case": "None",
+  "mutation_type": "None"
+}

@@ -1,0 +1,71 @@
+{
+  "case_id": "exp_014_control_good_log",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2419,
+  "completion_tokens": 350,
+  "elapsed_s": 43.76,
+  "tok_per_s": 8.0,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"missing_dictionary_entry\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 21,\n      \"line_end\": 26\n    },\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 27,\n      \"line_end\": 32\n    },\n    {\n      \"file_path\": \"0/p\",\n      \"line_start\": 21,\n      \"line_end\": 26\n    },\n    {\n      \"file_path\": \"0/p\",\n      \"line_start\": 27,\n      \"line_end\": 32\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that the boundary condition types (noSlip, fixedValue, zeroGradient, empty) are appropriate for the physical setup (e.g., inlet/outlet conditions).\",\n    \"Check if the fixedValue for velocity-inlet-6 (0 3 0) is physically realistic for the flow domain.\",\n    \"Ensure that the pressure outlet condition (pressure-outlet-7) is correctly set up for the solver (e.g., if using simple pressure outlet, the value should typically be 0 unless a specific gauge pressure is required).\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "missing_dictionary_entry"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "0/U",
+        "line_start": 21,
+        "line_end": 26
+      },
+      {
+        "file_path": "0/U",
+        "line_start": 27,
+        "line_end": 32
+      },
+      {
+        "file_path": "0/p",
+        "line_start": 21,
+        "line_end": 26
+      },
+      {
+        "file_path": "0/p",
+        "line_start": 27,
+        "line_end": 32
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that the boundary condition types (noSlip, fixedValue, zeroGradient, empty) are appropriate for the physical setup (e.g., inlet/outlet conditions).",
+      "Check if the fixedValue for velocity-inlet-6 (0 3 0) is physically realistic for the flow domain.",
+      "Ensure that the pressure outlet condition (pressure-outlet-7) is correctly set up for the solver (e.g., if using simple pressure outlet, the value should typically be 0 unless a specific gauge pressure is required)."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "low",
+  "confidence_reasons": [
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "model pick (boundary_condition_mistake) disagrees with card retriever (time_step_or_courant_issue)",
+    "weak retrieval margin (0.020 < 0.03)",
+    "cited evidence does not match any file named in the log (log mentions: ['0.0001', '0.01', '0.1', '0.2'])"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "time_step_or_courant_issue",
+    "top_score": 0.0797,
+    "margin": 0.0201
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "no_error_control",
+  "true_category": "no_error_or_insufficient_evidence",
+  "expected_evidence_source": "log.synthetic",
+  "expected_fault_file": "None",
+  "base_case": "case_02_good",
+  "mutation_type": "none"
+}

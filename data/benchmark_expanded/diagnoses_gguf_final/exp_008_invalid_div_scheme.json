@@ -1,0 +1,66 @@
+{
+  "case_id": "exp_008_invalid_div_scheme",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2353,
+  "completion_tokens": 208,
+  "elapsed_s": 32.04,
+  "tok_per_s": 6.49,
+  "raw_response": "{\n  \"issue_category\": \"numerical_scheme_issue\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"boundary_condition_mistake\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 1,\n      \"line_end\": 3\n    },\n    {\n      \"file_path\": \"system/fvSchemes\",\n      \"line_start\": 20,\n      \"line_end\": 24\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that 'badDivScheme' is a valid scheme name supported by the solver (e.g., upwind, limitedLinearV).\",\n    \"Check the solver documentation for required divSchemes for the specific application (icoFoam).\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "numerical_scheme_issue",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "boundary_condition_mistake"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 1,
+        "line_end": 3
+      },
+      {
+        "file_path": "system/fvSchemes",
+        "line_start": 20,
+        "line_end": 24
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that 'badDivScheme' is a valid scheme name supported by the solver (e.g., upwind, limitedLinearV).",
+      "Check the solver documentation for required divSchemes for the specific application (icoFoam)."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "low",
+  "confidence_reasons": [
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message",
+    "model pick (numerical_scheme_issue) disagrees with card retriever (time_step_or_courant_issue)",
+    "weak retrieval margin (0.019 < 0.03)"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "time_step_or_courant_issue",
+    "top_score": 0.0945,
+    "margin": 0.0191
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "controlled_broken",
+  "true_category": "numerical_scheme_issue",
+  "expected_evidence_source": "system/fvSchemes + log.synthetic",
+  "expected_fault_file": "system/fvSchemes",
+  "base_case": "case_02_good",
+  "mutation_type": "invalid-scheme",
+  "raw_issue_category": "numerical_scheme_issue",
+  "final_issue_category": "numerical_scheme_issue",
+  "final_abstention_recommended": false,
+  "final_decision_reasons": [
+    "Trigger 'Unknown div scheme' fired for category numerical_scheme_issue."
+  ]
+}

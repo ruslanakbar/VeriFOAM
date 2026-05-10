@@ -1,0 +1,22 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      foamDataToFluentDict;
+}
+
+
+p               1;
+
+U               2;
+
+T               3;
+
+h               4;
+
+k               5;
+
+epsilon         6;
+
+alpha1          150;

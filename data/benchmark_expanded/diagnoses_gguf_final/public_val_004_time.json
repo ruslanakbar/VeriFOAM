@@ -1,0 +1,60 @@
+{
+  "case_id": "public_val_004_time",
+  "backend": "llama-cpp",
+  "prompt_tokens": 808,
+  "completion_tokens": 181,
+  "elapsed_s": 18.13,
+  "tok_per_s": 9.98,
+  "raw_response": "{\n  \"issue_category\": \"time_step_or_courant_issue\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"unit_or_dimension_mismatch\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.public_val\",\n      \"line_start\": 4,\n      \"line_end\": 4\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Check the value of 'compressibleCourantNo' in the log to see if it exceeds 1.\",\n    \"Review the time step size (deltaT) and mesh size (dx) to ensure the Courant number remains below the stability limit for the chosen solver.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "time_step_or_courant_issue",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "unit_or_dimension_mismatch"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.public_val",
+        "line_start": 4,
+        "line_end": 4
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Check the value of 'compressibleCourantNo' in the log to see if it exceeds 1.",
+      "Review the time step size (deltaT) and mesh size (dx) to ensure the Courant number remains below the stability limit for the chosen solver."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "model pick (time_step_or_courant_issue) agrees with card retriever",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "weak retrieval margin (0.000 < 0.03)"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "time_step_or_courant_issue",
+    "top_score": 0.0155,
+    "margin": 0.0003
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "public_log_validation",
+  "true_category": "time_step_or_courant_issue",
+  "expected_evidence_source": "public_log",
+  "expected_fault_file": "0/p_rgh",
+  "base_case": "None",
+  "mutation_type": "None",
+  "raw_issue_category": "time_step_or_courant_issue",
+  "final_issue_category": "time_step_or_courant_issue",
+  "final_abstention_recommended": false,
+  "final_decision_reasons": [
+    "Trigger 'sigFpe' fired for category time_step_or_courant_issue."
+  ]
+}

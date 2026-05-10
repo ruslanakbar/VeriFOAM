@@ -1,0 +1,61 @@
+{
+  "case_id": "exp_003_bc_invalid_type_zeroGrad",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2359,
+  "completion_tokens": 156,
+  "elapsed_s": 21.26,
+  "tok_per_s": 7.34,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"missing_dictionary_entry\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 1,\n      \"line_end\": 1\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify the correct type for boundary conditions in 0/p for all patches.\",\n    \"Check if 'zeroGrad' is a valid type for the solver being used (icoFoam).\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "missing_dictionary_entry"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 1,
+        "line_end": 1
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify the correct type for boundary conditions in 0/p for all patches.",
+      "Check if 'zeroGrad' is a valid type for the solver being used (icoFoam)."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "low",
+  "confidence_reasons": [
+    "model pick (boundary_condition_mistake) agrees with card retriever",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "weak retrieval margin (0.010 < 0.03)",
+    "cited evidence does not match any file named in the log (log mentions: ['0/p'])"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "boundary_condition_mistake",
+    "top_score": 0.1007,
+    "margin": 0.0099
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "controlled_broken",
+  "true_category": "boundary_condition_mistake",
+  "expected_evidence_source": "0/p + log.synthetic",
+  "expected_fault_file": "0/p",
+  "base_case": "case_02_good",
+  "mutation_type": "invalid-type",
+  "raw_issue_category": "boundary_condition_mistake",
+  "final_issue_category": "boundary_condition_mistake",
+  "final_abstention_recommended": false,
+  "final_decision_reasons": [
+    "Trigger 'Unknown patchField type' fired for category boundary_condition_mistake."
+  ]
+}

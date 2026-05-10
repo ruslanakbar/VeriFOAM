@@ -1,0 +1,50 @@
+{
+  "case_id": "case_01_missing_p_solver",
+  "backend": "llama-cpp",
+  "prompt_tokens": 3695,
+  "completion_tokens": 213,
+  "elapsed_s": 45.17,
+  "tok_per_s": 4.72,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"time_step_or_courant_issue\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 20,\n      \"line_end\": 28\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Review system/fvSolution to ensure a complete and valid 'solvers' block exists for both U and p.\",\n    \"Verify that the solver specified for 'p' (if added) is appropriate for pressure (e.g., PCG or GAMG).\",\n    \"Check the structure of system/fvSolution to ensure all required fields (like 'p') are present under 'solvers' and that the syntax is correct.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "time_step_or_courant_issue"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.synthetic",
+        "line_start": 20,
+        "line_end": 28
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Review system/fvSolution to ensure a complete and valid 'solvers' block exists for both U and p.",
+      "Verify that the solver specified for 'p' (if added) is appropriate for pressure (e.g., PCG or GAMG).",
+      "Check the structure of system/fvSolution to ensure all required fields (like 'p') are present under 'solvers' and that the syntax is correct."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "model pick (missing_dictionary_entry) agrees with card retriever",
+    "strong retrieval margin (0.103 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence does not match any file named in the log (log mentions: ['0.005', 'system/fvSolution'])"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "missing_dictionary_entry",
+    "top_score": 0.1809,
+    "margin": 0.103
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

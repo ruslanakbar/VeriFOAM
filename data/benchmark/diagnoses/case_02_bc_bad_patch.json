@@ -1,0 +1,62 @@
+{
+  "case_id": "case_02_bc_bad_patch",
+  "prompt_tokens": 2152,
+  "completion_tokens": 343,
+  "elapsed_s": 110.98,
+  "tok_per_s": 3.09,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"numerical_scheme_issue\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 21,\n      \"line_end\": 26\n    },\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 27,\n      \"line_end\": 32\n    },\n    {\n      \"file_path\": \"0/p\",\n      \"line_start\": 21,\n      \"line_end\": 26\n    },\n    {\n      \"file_path\": \"0/p\",\n      \"line_start\": 27,\n      \"line_end\": 32\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that the boundary names (e.g., 'velocity-inlet-5', 'pressure-outlet-7') used in 0/U and 0/p match the actual geometry definitions.\",\n    \"Check if the boundary conditions specified for 'velocity-inlet-5' and 'velocity-inlet-6' are appropriate for the flow physics (e.g., if they are inlets, they should likely be fixedValue or prescribed velocity, but the structure suggests a potential mismatch or incomplete definition).\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "numerical_scheme_issue"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "0/U",
+        "line_start": 21,
+        "line_end": 26
+      },
+      {
+        "file_path": "0/U",
+        "line_start": 27,
+        "line_end": 32
+      },
+      {
+        "file_path": "0/p",
+        "line_start": 21,
+        "line_end": 26
+      },
+      {
+        "file_path": "0/p",
+        "line_start": 27,
+        "line_end": 32
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that the boundary names (e.g., 'velocity-inlet-5', 'pressure-outlet-7') used in 0/U and 0/p match the actual geometry definitions.",
+      "Check if the boundary conditions specified for 'velocity-inlet-5' and 'velocity-inlet-6' are appropriate for the flow physics (e.g., if they are inlets, they should likely be fixedValue or prescribed velocity, but the structure suggests a potential mismatch or incomplete definition)."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "low",
+  "confidence_reasons": [
+    "all citations resolve to real chunks in the prompt",
+    "model pick (boundary_condition_mistake) disagrees with card retriever (time_step_or_courant_issue)",
+    "weak retrieval margin (0.020 < 0.03)",
+    "no solver log in the prompt; diagnosis from setup files alone"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "time_step_or_courant_issue",
+    "top_score": 0.1,
+    "margin": 0.0203
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "case_id": "case_01_bc_bad_inlet",
+  "prompt_tokens": 2313,
+  "completion_tokens": 332,
+  "elapsed_s": 103.26,
+  "tok_per_s": 3.22,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"numerical_scheme_issue\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"0/U\",\n      \"line_start\": 15,\n      \"line_end\": 19\n    },\n    {\n      \"file_path\": \"0/p\",\n      \"line_start\": 15,\n      \"line_end\": 20\n    },\n    {\n      \"file_path\": \"system/blockMeshDict\",\n      \"line_start\": 31,\n      \"line_end\": 36\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Verify that the boundary names 'movingWall', 'fixedWalls', 'frontAndBack' in 0/U and 0/p match the names defined in system/blockMeshDict.\",\n    \"Check the physical meaning of the boundary conditions: 'movingWall' with type 'fixed' in U, and 'zeroGradient' in p, might be inconsistent for a moving wall simulation.\",\n    \"Ensure that the boundary conditions defined in 0/U and 0/p are appropriate for the flow physics (e.g., if it's a moving wall, U should likely have a defined velocity, not just a fixed type).\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "numerical_scheme_issue"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "0/U",
+        "line_start": 15,
+        "line_end": 19
+      },
+      {
+        "file_path": "0/p",
+        "line_start": 15,
+        "line_end": 20
+      },
+      {
+        "file_path": "system/blockMeshDict",
+        "line_start": 31,
+        "line_end": 36
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Verify that the boundary names 'movingWall', 'fixedWalls', 'frontAndBack' in 0/U and 0/p match the names defined in system/blockMeshDict.",
+      "Check the physical meaning of the boundary conditions: 'movingWall' with type 'fixed' in U, and 'zeroGradient' in p, might be inconsistent for a moving wall simulation.",
+      "Ensure that the boundary conditions defined in 0/U and 0/p are appropriate for the flow physics (e.g., if it's a moving wall, U should likely have a defined velocity, not just a fixed type)."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "low",
+  "confidence_reasons": [
+    "all citations resolve to real chunks in the prompt",
+    "model pick (boundary_condition_mistake) disagrees with card retriever (numerical_scheme_issue)",
+    "weak retrieval margin (0.021 < 0.03)",
+    "no solver log in the prompt; diagnosis from setup files alone"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "numerical_scheme_issue",
+    "top_score": 0.0812,
+    "margin": 0.021
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

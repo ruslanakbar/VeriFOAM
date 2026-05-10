@@ -1,0 +1,61 @@
+{
+  "case_id": "exp_016_partial_system",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2649,
+  "completion_tokens": 227,
+  "elapsed_s": 30.33,
+  "tok_per_s": 7.48,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"boundary_condition_mistake\",\n    \"no_error_or_insufficient_evidence\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"file_inventory\",\n      \"line_start\": 1,\n      \"line_end\": 3\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Ensure that the initial condition files (0/U, 0/p) and physical properties (constant/physicalProperties) exist and are correctly populated for the chosen solver (icoFoam).\",\n    \"Verify that the boundary conditions defined in system/blockMeshDict (movingWall, fixedWalls, frontAndBack) have corresponding initial/boundary condition files in the 0/ directory.\",\n    \"Check the solver documentation for icoFoam to confirm if any specific initial setup is required beyond the standard files.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "boundary_condition_mistake",
+      "no_error_or_insufficient_evidence"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "file_inventory",
+        "line_start": 1,
+        "line_end": 3
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Ensure that the initial condition files (0/U, 0/p) and physical properties (constant/physicalProperties) exist and are correctly populated for the chosen solver (icoFoam).",
+      "Verify that the boundary conditions defined in system/blockMeshDict (movingWall, fixedWalls, frontAndBack) have corresponding initial/boundary condition files in the 0/ directory.",
+      "Check the solver documentation for icoFoam to confirm if any specific initial setup is required beyond the standard files."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "low",
+  "confidence_reasons": [
+    "adequate retrieval margin (0.038)",
+    "all citations resolve to real chunks in the prompt",
+    "model pick (missing_dictionary_entry) disagrees with card retriever (numerical_scheme_issue)",
+    "no solver log in the prompt; diagnosis from setup files alone"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "numerical_scheme_issue",
+    "top_score": 0.1125,
+    "margin": 0.0376
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "insufficient_evidence_control",
+  "true_category": "no_error_or_insufficient_evidence",
+  "expected_evidence_source": "None",
+  "expected_fault_file": "None",
+  "base_case": "case_01_good",
+  "mutation_type": "none",
+  "raw_issue_category": "missing_dictionary_entry",
+  "final_issue_category": "missing_dictionary_entry",
+  "final_abstention_recommended": false,
+  "final_decision_reasons": [
+    "Alias trigger (file_inventory Missing expected file) fired for category missing_dictionary_entry."
+  ]
+}

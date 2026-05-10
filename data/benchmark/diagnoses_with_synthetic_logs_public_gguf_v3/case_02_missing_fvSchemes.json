@@ -1,0 +1,55 @@
+{
+  "case_id": "case_02_missing_fvSchemes",
+  "backend": "llama-cpp",
+  "prompt_tokens": 3521,
+  "completion_tokens": 245,
+  "elapsed_s": 38.53,
+  "tok_per_s": 6.36,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"time_step_or_courant_issue\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"file_inventory\",\n      \"line_start\": 1,\n      \"line_end\": 1\n    },\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 28,\n      \"line_end\": 33\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Create the missing file system/fvSchemes and populate it with appropriate discretization schemes (e.g., for divSchemes and gradSchemes).\",\n    \"Verify that the schemes defined in fvSchemes match the physics being solved (e.g., using upwind schemes for convection terms).\",\n    \"Check system/controlDict to ensure deltaT is appropriate for the mesh size and flow regime.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "time_step_or_courant_issue"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "file_inventory",
+        "line_start": 1,
+        "line_end": 1
+      },
+      {
+        "file_path": "log.synthetic",
+        "line_start": 28,
+        "line_end": 33
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Create the missing file system/fvSchemes and populate it with appropriate discretization schemes (e.g., for divSchemes and gradSchemes).",
+      "Verify that the schemes defined in fvSchemes match the physics being solved (e.g., using upwind schemes for convection terms).",
+      "Check system/controlDict to ensure deltaT is appropriate for the mesh size and flow regime."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "high",
+  "confidence_reasons": [
+    "model pick (missing_dictionary_entry) agrees with card retriever",
+    "strong retrieval margin (0.104 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "missing_dictionary_entry",
+    "top_score": 0.2099,
+    "margin": 0.104
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  }
+}

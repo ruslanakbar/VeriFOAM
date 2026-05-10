@@ -1,0 +1,67 @@
+{
+  "case_id": "exp_005_missing_fvSchemes",
+  "backend": "llama-cpp",
+  "prompt_tokens": 2753,
+  "completion_tokens": 234,
+  "elapsed_s": 30.7,
+  "tok_per_s": 7.62,
+  "raw_response": "{\n  \"issue_category\": \"missing_dictionary_entry\",\n  \"alternate_categories\": [\n    \"numerical_scheme_issue\",\n    \"boundary_condition_mistake\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"file_inventory\",\n      \"line_start\": 1,\n      \"line_end\": 1\n    },\n    {\n      \"file_path\": \"log.synthetic\",\n      \"line_start\": 1,\n      \"line_end\": 2\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Create the missing file system/fvSchemes and populate it with appropriate discretization schemes (e.g., for U and p).\",\n    \"Verify that all required dictionaries (like fvSchemes) are present in the case structure before running the solver.\",\n    \"If the solver starts but fails later, check the specific schemes defined in fvSchemes against the physics being modeled.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "missing_dictionary_entry",
+    "alternate_categories": [
+      "numerical_scheme_issue",
+      "boundary_condition_mistake"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "file_inventory",
+        "line_start": 1,
+        "line_end": 1
+      },
+      {
+        "file_path": "log.synthetic",
+        "line_start": 1,
+        "line_end": 2
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Create the missing file system/fvSchemes and populate it with appropriate discretization schemes (e.g., for U and p).",
+      "Verify that all required dictionaries (like fvSchemes) are present in the case structure before running the solver.",
+      "If the solver starts but fails later, check the specific schemes defined in fvSchemes against the physics being modeled."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "adequate retrieval margin (0.039)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence file is named in the log error message",
+    "model pick (missing_dictionary_entry) disagrees with card retriever (time_step_or_courant_issue)"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "time_step_or_courant_issue",
+    "top_score": 0.1244,
+    "margin": 0.0394
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "controlled_broken",
+  "true_category": "missing_dictionary_entry",
+  "expected_evidence_source": "file_inventory + log.synthetic",
+  "expected_fault_file": "system/fvSchemes",
+  "base_case": "case_02_good",
+  "mutation_type": "delete-file",
+  "raw_issue_category": "missing_dictionary_entry",
+  "final_issue_category": "missing_dictionary_entry",
+  "final_abstention_recommended": false,
+  "final_decision_reasons": [
+    "Trigger 'cannot open file' fired for category missing_dictionary_entry."
+  ]
+}

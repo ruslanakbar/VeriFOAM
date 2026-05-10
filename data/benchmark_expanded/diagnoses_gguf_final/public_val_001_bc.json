@@ -1,0 +1,60 @@
+{
+  "case_id": "public_val_001_bc",
+  "backend": "llama-cpp",
+  "prompt_tokens": 1609,
+  "completion_tokens": 196,
+  "elapsed_s": 21.63,
+  "tok_per_s": 9.06,
+  "raw_response": "{\n  \"issue_category\": \"boundary_condition_mistake\",\n  \"alternate_categories\": [\n    \"missing_dictionary_entry\",\n    \"no_error_or_insufficient_evidence\"\n  ],\n  \"evidence_snippets\": [\n    {\n      \"file_path\": \"log.public_val\",\n      \"line_start\": 1,\n      \"line_end\": 4\n    }\n  ],\n  \"confidence\": \"high\",\n  \"next_checks\": [\n    \"Review the blockMeshDict file, specifically the definition of the 'wedgeFront' patch.\",\n    \"Ensure that the geometry defining the wedge patch is perfectly aligned with the coordinate system axes, as required by the wedge boundary condition.\",\n    \"If the geometry is complex, consider simplifying the wedge definition or using a different boundary condition type if alignment issues persist.\"\n  ]\n}",
+  "parsed": {
+    "issue_category": "boundary_condition_mistake",
+    "alternate_categories": [
+      "missing_dictionary_entry",
+      "no_error_or_insufficient_evidence"
+    ],
+    "evidence_snippets": [
+      {
+        "file_path": "log.public_val",
+        "line_start": 1,
+        "line_end": 4
+      }
+    ],
+    "confidence": "high",
+    "next_checks": [
+      "Review the blockMeshDict file, specifically the definition of the 'wedgeFront' patch.",
+      "Ensure that the geometry defining the wedge patch is perfectly aligned with the coordinate system axes, as required by the wedge boundary condition.",
+      "If the geometry is complex, consider simplifying the wedge definition or using a different boundary condition type if alignment issues persist."
+    ]
+  },
+  "schema_errors": [],
+  "model_confidence": "high",
+  "derived_confidence": "medium",
+  "confidence_reasons": [
+    "model pick (boundary_condition_mistake) agrees with card retriever",
+    "strong retrieval margin (0.065 >= 0.05)",
+    "solver log present in the prompt",
+    "all citations resolve to real chunks in the prompt",
+    "cited evidence does not match any file named in the log (log mentions: ['0.360319'])"
+  ],
+  "abstention_recommended": false,
+  "selector_signal": {
+    "top_category": "boundary_condition_mistake",
+    "top_score": 0.1142,
+    "margin": 0.0652
+  },
+  "citation_validity": {
+    "all_cited_files_exist": true,
+    "all_line_ranges_exist": true,
+    "invalid_citations": []
+  },
+  "case_type": "public_log_validation",
+  "true_category": "boundary_condition_mistake",
+  "expected_evidence_source": "public_log",
+  "expected_fault_file": "system/blockMeshDict",
+  "base_case": "None",
+  "mutation_type": "None",
+  "raw_issue_category": "boundary_condition_mistake",
+  "final_issue_category": "boundary_condition_mistake",
+  "final_abstention_recommended": false,
+  "final_decision_reasons": []
+}

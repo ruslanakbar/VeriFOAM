@@ -1,0 +1,11 @@
+{
+  "case_id": "public_val_001_bc",
+  "case_type": "public_log_validation",
+  "true_category": "boundary_condition_mistake",
+  "source_url": "https://stackoverflow.com/questions/51976558/axisymmetric-blockmeshdict-foam-fatal-error-wedge-centre-plane-does-not-al",
+  "evidence_excerpt": "--> FOAM FATAL ERROR: wedge wedgeFront centre plane does not align with a coordinate plane by 0.360319",
+  "portability_note": "stock_openfoam",
+  "confirmed_status": "confirmed",
+  "is_reproducible": false,
+  "use_for": "public-log-only validation, not full benchmark ground truth"
+}
